@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>research-map</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="研究地图从可见证据到可编辑三维"></span><h1>研究地图：从可见证据到可编辑三维</h1>
+<p>三维生成同时面对观测不足、表示压缩、几何离散化和感知评价。先明确输出与监督，再比较速度、画质和可编辑性。</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>代表方法</th>
+<th>关键区分</th>
+<th>比较条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图像去噪中的共享三维状态</td>
+<td><a href="awesome.html#p-diffusiongs">DiffusionGS</a></td>
+<td>干净条件图、带噪多视图和相机射线在每个RGB去噪步预测Gaussians，再共同渲染为x0；物体与场景采用各自深度范围的解码分支。</td>
+<td>固定输入图、相机范围、分辨率和DDIM步数，分别测输入/新视图及可见/隐藏表面；累积消融按前一配置比较，图像前端与Gaussian生成预算分列。</td>
+</tr>
+<tr>
+<td>原生表示的压缩接口</td>
+<td><a href="awesome.html#p-native-compact">O-Voxel</a>、<a href="awesome.html#p-lattice">LATTICE</a>、<a href="awesome.html#p-topomesh">TopoMesh</a></td>
+<td>O-Voxel分别编码shape/material并分阶段生成；LATTICE用粗几何体素支撑query生成细latent/SDF；TopoMesh先统一重网格目标，再分开occupancy拓扑与几何参数。</td>
+<td>按原始mesh→表示目标→AE重建→生成输出测误差。固定token数×通道、实际分辨率、query来源、图像条件和decoder；粗生成、重网格、采样与材质分别计时，训练GT topology/pruning与推断预测结构分组。</td>
+</tr>
+<tr>
+<td>直接mesh的几何与结构评价</td>
+<td><a href="awesome.html#p-meshflow">MeshFlow</a>、<a href="awesome.html#p-flashmesh">FlashMesh</a>、<a href="awesome.html#p-partdiffuser">PartDiffuser</a>、<a href="awesome.html#p-unipart">UniPart</a></td>
+<td>MeshFlow连续位置/法线/邻接latent解码连接；FlashMesh草稿经修正与验证加快AR；PartDiffuser块内双向、部件间因果并逐部件去噪；UniPart先whole latent，再联合global/canonical part latent组装。</td>
+<td>共同记录CD/HD、输出顶点/面数、非流形连接/开口/自交和部件语义/对应；运动可用性另测。匹配点云/图像输入、数据和修补设置，分别统计草稿验证、每部件schedule、whole/part stages及完整资产延迟。</td>
+</tr>
+<tr>
+<td>颜色、材质与重光照条件</td>
+<td><a href="awesome.html#p-unitex">UniTEX</a>、<a href="awesome.html#p-matlat">MatLat</a>、<a href="awesome.html#p-natex">NaTex</a>、<a href="awesome.html#p-textrix">TEXTRIX</a></td>
+<td>UniTEX由多视shaded/delighted图投影并查询RGB texture field；MatLat以albedo后验为基学习材质残差并生成PBR视图；NaTex用几何条件颜色latent和近表面查询；TEXTRIX用稀疏grid表达颜色或标签。</td>
+<td>先固定mesh、输入图、材质通道和渲染/留出HDR，再比较反照率、roughness/metallic、接缝与跨视图一致性。已投影/隐藏UV、AE/生成和颜色/标签任务分组；多视生成、场查询、UV烘焙及材质分支预算逐项保留。</td>
+</tr>
+<tr>
+<td>观测先验与跨模态条件</td>
+<td><a href="awesome.html#p-points-to-3d">Points-to-3D</a>、<a href="awesome.html#p-tigon">TIGON</a>、<a href="awesome.html#p-hi3dgen">Hi3DGen</a></td>
+<td>Points-to-3D把部分点云编码为占据latent/mask，先补全再全局refine；TIGON在共享latent/time上桥接图文双分支并平均velocity；Hi3DGen用法线预测和解码法线监督连接图像与几何。</td>
+<td>真值点/估计点、真实/预测法线及图像/文字/图文条件分别比较；固定观测数量、相机和网络容量，再测已知区域保持、隐藏表面、冲突条件与全链成本。TIGON的Toys4K与UniLat1K共享子集，按源对象处理重叠。</td>
+</tr>
+<tr>
+<td>场景扩展与持久状态</td>
+<td><a href="awesome.html#p-gen3r">Gen3R</a>、<a href="awesome.html#p-extend3d">Extend3D</a>、<a href="awesome.html#p-wonderzoom">WonderZoom</a></td>
+<td>Gen3R联合扩散外观/几何latent后解码相机、深度并反投影点云；Extend3D耦合重叠TRELLIS patch并以输入观测优化velocity；WonderZoom追加尺度surfel、保留旧层并调制跨尺度opacity。</td>
+<td>固定相机条件与来源层级，进行相机往返/尺度边界闭环，分别测历史视图保持、Accuracy/Completeness、隐藏几何和新区域覆盖。Gen3R配准后距离保留尺度条件；Extend3D输入view损失和patch重叠预算分开；WonderZoom按source hierarchy汇总，尺度生成秒数、原生FPS及浏览器展示各列端点。</td>
+</tr>
+<tr>
+<td>跨阶段偏好与层级反馈</td>
+<td><a href="awesome.html#p-circular-dpo">Circular-DPO</a>、<a href="awesome.html#p-rl-investigation">AR3D-R1</a></td>
+<td>Circular-DPO离线优化GL后重采asset，再voxelize/encode为GS偏好pairs；AR3D-R1的Hi-GRPO分别归一化high/low组优势，以低层reward反馈高层语义计划。</td>
+<td>匹配prompt/asset组、有效pair与更新预算，分别计解码重编码及policy/渲染成本；筛选judge、独立人评、reward迁移和几何有效率分列。Hi-GRPO的六视图max reward与mean/最差视图并列，Circular的各stage与完整回路按相同基座比较。</td>
+</tr>
+<tr>
+<td>AR压缩与加速的计数单位</td>
+<td><a href="awesome.html#p-face">FACE</a>、<a href="awesome.html#p-meshweaver">MeshWeaver</a>、<a href="awesome.html#p-meshripple">MeshRipple</a></td>
+<td>FACE以面token缩短主attention，面内继续九坐标AR；MeshWeaver以分级顶点索引、点云scaffold及缓存cross-attention约束表面；MeshRipple以frontier/root增长和稀疏历史attention管理长上下文。</td>
+<td>逐项列面/坐标/顶点token、词表、实际面数、context/window与有效采样步；主attention理论比、kernel/token吞吐和完整资产延迟分开。包括点云编码、prefill、warm-up、缓存、修补/导出及上游生成，统一设备和输出质量后比较。</td>
+</tr>
+<tr>
+<td>表示共享与监督接口的迁移</td>
+<td><a href="awesome.html#p-trellis">TRELLIS</a>、<a href="awesome.html#p-log3d">LoG3D</a>、<a href="awesome.html#p-photo3d">Photo3D</a></td>
+<td>TRELLIS的SLAT由Gaussian渲染训练encoder，再配RF/mesh专用decoder；LoG3D以局部UBlock和全局稀疏attention编码UDF；Photo3D用增强图的同位置CLIP crop与DINO patch匹配微调既有生成/纹理接口。</td>
+<td>分别对Gaussian/RF外观、mesh几何、UDF重建和图像增强后的生成结果计量。固定geometry、上游资产、latent容量和decoder，检查材质/轮廓/隐藏面与全链预算；Photo3D正文单向最大patch匹配和发布版greedy一一匹配按各自profile比较。</td>
+</tr>
+<tr>
+<td>部件结构、关节条件与时序形变</td>
+<td><a href="awesome.html#p-particulate">Particulate</a>、<a href="awesome.html#p-instruct-particulate">Instruct-Particulate</a>、<a href="awesome.html#p-actionmesh">ActionMesh</a></td>
+<td>Particulate从给定静态mesh恢复分部、运动树和关节；Instruct-Particulate以部件文字、树/类型及可选点明确kinematic规格；ActionMesh先生成帧序列shape，再由时序decoder预测reference顶点位移并保持连接。</td>
+<td>按给定mesh/上游生成、GT/VLM条件及point prompts分组，保留未匹配part惩罚和对应关系。rest pose、最大展开端点、整段轨迹碰撞、自交、质量/摩擦及仿真稳定性分别测；计入外部geometry/VLM、query拟合、序列生成和时序解码成本。</td>
+</tr>
+<tr>
+<td>推理、教师选样与训练收敛</td>
+<td><a href="awesome.html#p-think-then-generate">Thoughtful3D</a>、<a href="awesome.html#p-semantic-bias">Semantic Bias Mitigation</a>、<a href="awesome.html#p-vilearn">ViLearn</a></td>
+<td>Thoughtful3D在生成时规划子prompt、反思render并对修图候选投票；Semantic Bias由评估器文本梯度选择扩写，CFD生成/HPS筛选教师样本后微调student；ViLearn在训练中构造可见token组并修改Q/K编码，推断采用分组先验。</td>
+<td>固定teacher/judge、候选数、反思轮、输入信息和基座，分别测试最差/均值视角、几何与语义族泛化。teacher生成/筛选、训练预处理、samples/tokens/阶段步数和推断调用分别记账，训练step比、GPU时间和单资产响应各有预算。</td>
+</tr>
+<tr>
+<td>联合latent与共享条件编码</td>
+<td><a href="awesome.html#p-unilat3d">UniLat3D</a> →<a href="awesome.html#p-blip3d">BLIP-3D</a></td>
+<td>UniLat3D用单flow生成几何/外观联合latent，再按占据稀疏化并以Gaussian/mesh decoder输出；BLIP-3D共享文本/单图/多图条件编码和view code，冻结O-Voxel/VAE，按结构→几何→材质三流cascade生成。</td>
+<td>明确共享的是表示、条件还是生成器。固定训练资产/来源、输入view、条件encoder与模型容量，分别测geometry、appearance和PBR；普通/FlashAttention、Gaussian/mesh输出、稀疏化及后处理按版本和阶段对齐，完整成本包含全部flows和decoders。</td>
+</tr>
+<tr>
+<td>几何监督与逆向程序恢复</td>
+<td><a href="awesome.html#p-cad-bridge">A3PL</a> →<a href="awesome.html#p-cadfit">CADFit</a></td>
+<td>A3PL把目标参数及预测概率映射到3D点，以token级几何损失训练CAD序列模型；GCO训练mask结构token损失，推理确定性补全结构。CADFit从给定mesh形成草图候选，以kernel执行、单侧CD筛选和IoU搜索，按UNION/CUT修正残差并反向剪枝。</td>
+<td>语法、实体有效、对齐后表面/体积、设计意图及可继续编辑分别验收。固定输入mesh/图像前端和同源测试成员，登记候选/内核调用、有效及失败程序、距离/尺度约定和完整搜索预算；原始pose/尺寸与配准后分数分列。</td>
+</tr>
+<tr>
+<td>碎片证据与生成部件装配</td>
+<td><a href="awesome.html#p-crag">CRAG</a> →<a href="awesome.html#p-duetcrafter">DuetCrafter</a></td>
+<td>CRAG以双向adapter耦合给定碎片SE(3) pose flow与whole-shape flow；DuetCrafter v2用整物体/部件共享多视计划生成自由曲面或程序部件，再由接触区域刚体对齐、ARAP和装配树连接。</td>
+<td>固定碎片/独立生成部件、参考图、part数或mask/框等输入信息。分别测pose、part对应、缺件补全、接触/穿插与完整装配；将rigid对齐、局部形变、学生4-step部件采样及图像API/规划/重试预算分列，按同一v2资源和作者版本比较。</td>
+</tr>
+<tr>
+<td>场景连接与历史观察保护</td>
+<td><a href="awesome.html#p-sphericaldreamer">SphericalDreamer</a> →<a href="awesome.html#p-wayfarer">Wayfarer</a></td>
+<td>SphericalDreamer以多全景、RGB补洞和Dirichlet调和深度位移连接点云，原有效深度保持、新区域提升；Wayfarer以累积3DGS的颜色/深度/法线条件扩展，通过深度相容回贴、局部修复和历史自由空间剪枝保持观察。</td>
+<td>覆盖率、深度边界/补洞误差、旧位置保持、新区几何与可导航性分别测。同路线/相机比较与按归一距离匹配的各方法长路线分组；记录生成、深度估计/融合、检查、修复、步长选择和渲染时间，并按source/参与者聚合重复观察。</td>
+</tr>
+<tr>
+<td>观测恢复、约束输入与意图澄清</td>
+<td><a href="awesome.html#p-shaper">ShapeR</a> /<a href="awesome.html#p-intentcad">HiCAD</a> /<a href="awesome.html#p-clarifycad">ProCAD</a></td>
+<td>ShapeR将度量点、已知相机多图及文字条件用于完整shape生成；HiCAD以sketch/完整或部分文字SFT并用GED/IoU的GSPO反馈优化程序；ProCAD以clarifier/coder的SFT先询问缺失规范，再根据答案生成CAD。</td>
+<td>固定底层对象、观测/手绘sketch、已知尺寸与参考图预算，分别评价可见/隐藏几何、程序IR、图结构/体积和意图满足。模拟用户/真实标注者及问题匹配/冗余与实际时间分列；统一CD幂次、归一化、采样/阈值和有效/全部输出分母，再比较恢复、澄清和交互成本。</td>
+</tr>
+<tr>
+<td>形状、关节参数与程序契约</td>
+<td><a href="awesome.html#p-crag">CRAG</a> /<a href="awesome.html#p-physforge">PhysForge</a> /<a href="awesome.html#p-spada">SPADA</a></td>
+<td>CRAG耦合给定碎片pose与完整shape flow；PhysForge先规划部件/物性，再联合去噪几何和KineVoxel关节参数；SPADA由spec/inspect接口驱动程序自测修补，以固定benchmark verifier检查交付。</td>
+<td>分别报告CRAG部件CD/pose/PA、PhysForge关节轴/限位及物性编码、SPADA任务内PR和全部测试通过APR。固定fragment/GT mask/部件数与规范信息，核关节标注覆盖及cm/m单位；几何误差、功能参数、契约测试和真实操作各用对应端点与预算。</td>
+</tr>
+<tr>
+<td>场景评论、物理检查与策略收益</td>
+<td><a href="awesome.html#p-scenesmith">SceneSmith</a> /<a href="awesome.html#p-sage">SAGE</a></td>
+<td>SceneSmith以designer/critic/orchestrator分层构建并回滚scene，保留agent context，再作碰撞投影/Drake settling；SAGE视觉critic提出编辑，每次编辑后以Isaac物理critic反馈，继而扩增场景/轨迹并训练policy。</td>
+<td>按原定义对照Drake的5s/1ms、位移&lt;1cm/转角&lt;0.1rad与Isaac的120steps、0.2m/8°标准，timestep/fixture/质量/摩擦/碰撞体另记。消融同时保留模型调用与仿真成本；人评、短时稳定、held-out scene/初态policy成功和机器人任务分别计量。</td>
+</tr>
+<tr>
+<td>布局状态、区域关系与跨楼层接口</td>
+<td><a href="awesome.html#p-ar-layout">LaviGen</a> /<a href="awesome.html#p-zonegraph">ZoneMaestro</a> /<a href="awesome.html#p-mansion">MANSION</a></td>
+<td>LaviGen以累积occupancy逐物rollout，论文以逐物/终局teacher监督并拟合给定家具mesh；ZoneMaestro经zone graph推导拓扑/边界，以SFT和几何GRPO交替回灌；MANSION预留垂直核心、按拓扑front生长房间，再由跨层skill切换楼层scene。</td>
+<td>固定房型、资产、顺序、边界/GT seeds及实际paper/release profile，分别测碰撞、边界、对象需求与核心/房间关系。记录GT-derived teacher叙述、rollout、检索/ICP、修复和LLM预算；楼层连通图、scene切换、连续locomotion及长程任务分别验收。</td>
+</tr>
+<tr>
+<td>二维先验、细节生成与纹理交付</td>
+<td><a href="awesome.html#p-freescale">FreeScale</a> /<a href="awesome.html#p-gaussianzoom">GaussianZoom</a> /<a href="awesome.html#p-samt">SAMT</a></td>
+<td>FreeScale为既有重建场景生成/筛选虚拟相机视图，再增强重建或NVS；GaussianZoom从有pose的LR观测逐级新增细Gaussian，以多视SR和LR重投影约束训练LoD；SAMT以生成脸mesh配六视脸图、轮廓对齐和UV baking构成纹理资产。</td>
+<td>固定真实view、pose、mesh及2D教师，分开量化渲染/语义、表面/遮挡、脸身份与材质通道。GaussianZoom有GT的放大设置与更高倍率无参考质量各按原协议；同时保存可编辑结构、各级生成/过滤/训练、重光照条件和完整导出成本。</td>
+</tr>
+<tr>
+<td>联合latent与显式连接恢复</td>
+<td><a href="awesome.html#p-unilat3d">UniLat3D</a> →<a href="awesome.html#p-nexus">Nexus</a>、<a href="awesome.html#p-meshy-t2">Meshy T2</a></td>
+<td>UniLat3D从共享稠密latent经occupancy稀疏化和多head decoder输出；Nexus分层生成顶点，再以独立edge/face embedding恢复边与闭合三环面；Meshy T2以连续顶点token和有向半边后继分配恢复面，NULL支持开放边界。</td>
+<td>分别测AE连接precision/recall、生成CD/HD、非流形/开口/自交和修复前后质量，保留各自edge分数方向及normal定义。固定输入、顶点/面预算、目标转换和输出分辨率；逐项记录树层/scaffold、拓扑flow、decoder、orientation和导出时间。</td>
+</tr>
+<tr>
+<td>观测几何、补全与主动视角</td>
+<td><a href="awesome.html#p-cupid">CUPID</a>、<a href="awesome.html#p-affostruction">Affostruction</a>、<a href="awesome.html#p-scenemaker">SceneMaker</a></td>
+<td>CUPID联合occupancy/UV cube解码相机并以投影特征生成完整对象；Affostruction融合RGBD到稀疏voxel，补全对象后预测功能热图并选择后续视角；SceneMaker去遮挡图像后生成canonical对象，再估计scene pose。</td>
+<td>GT/估计相机、mask、深度和GT mesh/Complete points按信息组对照，分别报告可见CD、隐藏GT误差、输入重渲和功能grounding。以同一对象/query及视角序列配对，保留修图、单物体生成、pose、主动观察次数、误差传播和完整时间/显存。</td>
+</tr>
+<tr>
+<td>CAD工具粒度、反馈与交付评分</td>
+<td><a href="awesome.html#p-cadmageddon">CADMAGEDDON</a> / <a href="awesome.html#p-mining-cad">Workflow-CAD</a> / <a href="awesome.html#p-cadbench-v3">Parametric CAD Bench v3</a></td>
+<td>CADMAGEDDON用完整目标mesh的测量实体驱动feature构造，以输入残差选择版本；Workflow-CAD将语义references、预检/rollback与原生工程动作封装为闭环工具；Parametric CAD Bench v3以隔离verifier的几何/规格gates和调和均值评价原生创建/编辑交付。</td>
+<td>固定输入mesh/文字/工程图、预算、中间观察/恢复及backend，分别测拟合残差、程序/结构有效与保存重开/继续编辑。GT-best曲线和实际选择器分列；Atomic一次计划与闭环工具按信息条件对照，保留失败零分/有效输出分母、全部attempt成本及base/target编辑评分。</td>
+</tr>
+<tr>
+<td>合成监督与真实任务收益</td>
+<td><a href="awesome.html#p-dataset-bottleneck">GenNOCS / GenOmni</a>、<a href="awesome.html#p-affostruction">Affostruction</a></td>
+<td>GenNOCS/GenOmni从depth parent扩展纹理和canonical mesh，混合真实背景/阴影渲染pose标注，再用碰撞代理生成抓取监督；Affostruction由生成完整对象和功能热图连接观测与动作候选。</td>
+<td>按parent/资产family、背景和类别划分，分别比较扫描/生成监督、真实/仿真及texture train/test条件。独立对象、pose估计、渲染view与抓取尝试各保留分母；分别测试alignment、pose、检测、真实抓取、热图定位与失败类别，并计人工筛选/渲染/策略训练预算。</td>
+</tr>
+<tr>
+<td>部件路由、坐标与几何对应</td>
+<td><a href="awesome.html#p-moca">MoCA</a> /<a href="awesome.html#p-forest-trees">StructParts</a></td>
+<td>MoCA逐head路由相关组件的完整token，并保留其他组件的压缩上下文；StructParts用part-local/shape-global坐标交替attention，按scaffold合并/拆分后重采选定part，保持其余token。</td>
+<td>分别测合并形状、GT匹配part和预测scaffold几何，保留GT bbox/mask及部件数条件。MoCA的4/8/16/32组件单forward分项与完整采样/decoder成本分列；StructParts同初始化/数据/token/GPU-hours对照，额外粗mesh/分割/编辑预算另计，运动/碰撞单独测试。</td>
+</tr>
+<tr>
+<td>二维监督的信息路径与几何评价</td>
+<td><a href="awesome.html#p-none-all">NAS3R</a> /<a href="awesome.html#p-compact3d">C3G</a> /<a href="awesome.html#p-elite">ELITE</a></td>
+<td>NAS3R的masked context路径生成Gaussian，训练target图同时用于相机与photometric监督；C3G以固定Gaussian queries汇聚多视特征，使用目标相机render监督；ELITE以FLAME和多视头像先验适配真实帧，再用条件生成视角/表情图扩充身份训练。</td>
+<td>固定context数、target相机/内参信息、随机或3D预训练初始化与LPIPS/跟踪先验。相机、depth、NVS和真实表面误差分别测，原始/图像优化相机及尺度对齐分组；ELITE真实/生成帧、enhancer图与最终avatar按identity汇总，包含离线追踪、prior训练和逐身份完整成本。</td>
+</tr>
+<tr>
+<td>原生历史、程序与继续设计</td>
+<td><a href="awesome.html#p-cadworld">CADWorld</a> /<a href="awesome.html#p-itercad-emnlp">IterCAD (Hu et al.)</a> /<a href="awesome.html#p-articad">ArtiCAD</a></td>
+<td>CADWorld在GUI中操作原生文档并由独立checks验收交付；IterCAD (Hu)用工程视图/尺寸反馈与轨迹训练迭代生成程序；ArtiCAD以connector局部frame、关节树和确定性装配连接部件，再用CODE/DESIGN反馈与经验检索修订。</td>
+<td>分别验保存/重开/后续编辑的历史继承、程序执行、规格/功能约束及连续运动。GUI/terminal/代码按权限、观察与turn/action预算分组；论文success、发布reward、compile成功、judge运动分和真实物理各列定义，计入工具/内核、修复及经验库状态/任务顺序。</td>
+</tr>
+</tbody>
+</table></main></body></html>

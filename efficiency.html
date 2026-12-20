@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>efficiency</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="效率与成本从模型步骤到可用资产"></span><h1>效率与成本：从模型步骤到可用资产</h1>
+<p>比较加速前先确认输出表示、精度和全部阶段。压缩token、训练收敛、减少采样调用、加速decoder和简化mesh改变的是不同成本；下表保留条件与负向结果。</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>实际加速对象</th>
+<th>实验与证据</th>
+<th>比较边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="awesome.html#p-xspecmesh">XSpecMesh</a></td>
+<td>BPT串行mesh解码：multi-head＋阈值验证</td>
+<td>RTX3090完整序列257.6→151.4s；SCR2.021，单步47.83ms较原40.51更慢。</td>
+<td>约1.71倍由少步数抵消单步开销；阈值验证非采样分布无损证明。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-spe3dup">Spe3DUp</a></td>
+<td>粗/细DiT、field decoding与mesh简化</td>
+<td>DiT10.0/19.9倍，单靠蒸馏全链2.7倍；加恢复/简化7.7倍。</td>
+<td>双方都使用优化decoder时为5.9倍；不能把最大阶段数当总速比。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-unilat3d">UniLat3D</a></td>
+<td>统一dense latent与单flow，GS/mesh解码另计</td>
+<td>正式版GS8s对<a href="awesome.html#p-trellis">TRELLIS</a>5s，FA3两者3s；mesh32对21s。</td>
+<td>稀疏/稠密、分辨率与后处理差异影响总量，质量收益非免费。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-ms3d">MS3D</a></td>
+<td>多尺度feed-forward mesh重建</td>
+<td>重建器&lt;5s；纹理网络约1s。</td>
+<td>Zero123++多视RGB/normal与文本多视生成不包含在该数字中。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-vilearn">ViLearn</a></td>
+<td>达到同指标的训练迭代数</td>
+<td>某指标约4.4倍收敛加速，另指标约2.4倍。</td>
+<td>不等训练GPU小时按同倍数减少，更不等推理加速。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-face">FACE</a></td>
+<td>主Transformer序列长度/理论attention</td>
+<td>face token代替9坐标token，attention复杂度81倍量级减少。</td>
+<td>轻量坐标decoder仍串行；不能当81倍实测wall-clock。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-cadfit">CADFit</a></td>
+<td>学习先验减少CAD候选内核搜索</td>
+<td>ABC Hard903.7→311.8s、IoU+.2285；Easy IoU-.0033。</td>
+<td>有限候选预算下的几何恢复，不是整个图像生成链加速。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-timi">TIMI</a> /<a href="awesome.html#p-hive3d">HIVE-3D</a></td>
+<td>推理引导/递归细化增加计算</td>
+<td><a href="awesome.html#p-timi">TIMI</a>59.2s对54.2s；HIVE36.5s对<a href="awesome.html#p-trellis">TRELLIS</a>6.3s。</td>
+<td>training-free/局部细化均可能更慢，应同时报告得到什么和牺牲什么。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-sphericaldreamer">SphericalDreamer</a> /<a href="awesome.html#p-duetcrafter">DuetCrafter</a></td>
+<td>全景融合或代理部件构造完整流程</td>
+<td>N3全景约40min；Duet4步为单part学生，装配是主要阶段成本。</td>
+<td>图像API、候选重试、部件数量和工具调用要合计，渲染FPS另列。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-fast3dcache">Fast3Dcache</a></td>
+<td><a href="awesome.html#p-trellis">TRELLIS</a>稀疏结构缓存</td>
+<td>τ5吞吐+25.5%但CD+.003/F-Score−1.32点；与TeaCache合用3.41倍。</td>
+<td>仅结构阶段，非整个geometry/material解码链；不是精确无损。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-ar-layout">LaviGen</a></td>
+<td>累积布局自rollout蒸馏</td>
+<td>144.1→24.3s，CF89.1→97.3。</td>
+<td>需要额外教师和蒸馏训练；8–10对象、给定mesh与ICP条件需保留。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-gift">GIFT</a></td>
+<td>离线CAD多采样/验证转为SFT监督</td>
+<td>Table2单次IoU .698→.779、十次.807→.819。</td>
+<td>部署采样减少不代表总训练便宜；IoU-best依赖GT的oracle选优不可部署照搬。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-pano3dcomposer">Pano3DComposer</a></td>
+<td>生成/对齐/背景分阶段</td>
+<td>约4s生成/对象＋.36s对齐，C2F每步.18s。</td>
+<td>20s随对象数变；若从文字开始，前置全景生成也要计入。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-scenesmith">SceneSmith</a></td>
+<td>critic与密度的成本权衡</td>
+<td>NoCritic便宜70%、少24%对象，偏好差异未达显著。</td>
+<td>增加模型角色不必然改善用户偏好；场景密度/物理/预算共同判断。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-clarifycad">ProCAD</a> /<a href="awesome.html#p-hoglayout">HOG-Layout</a></td>
+<td>澄清质量与布局wall-clock不同</td>
+<td><a href="awesome.html#p-clarifycad">ProCAD</a> Efficiency是问题质量；HOG70.44s是场景生成计时。</td>
+<td>同名efficiency不能相互替代；问答匹配不等token节省或更低等待时长。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-compact3d">C3G</a> /<a href="awesome.html#p-swifttailor">SwiftTailor</a></td>
+<td>减少Gaussian表示与减少衣片几何网络推理。</td>
+<td><a href="awesome.html#p-compact3d">C3G</a> 2K查询前馈、TTO升26K；Swift DPT .02秒、全链14.78秒。</td>
+<td>渲染FPS、几何子模块、完整生成延迟分开；后优化改变表示预算。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-meshy-t2">Meshy T2</a> /<a href="awesome.html#p-nexus">Nexus</a> /<a href="awesome.html#p-fishuman">FISHuman</a></td>
+<td>连续拓扑flow、octree多空间flow与视频先验优化。</td>
+<td>约6秒/115图、≤20K面约60秒、视频+mesh约7分，分别保留原硬件/输出。</td>
+<td>不跨输入/面数/显存直接称倍速；生成成功率有限样本不等全域保证。</td>
+</tr>
+<tr>
+<td>CadMAGEDDON / WorkflowCAD</td>
+<td>几何工具压缩推理与工作流减少重复内核调用。</td>
+<td>前者48GB能容纳模型但主实验4GPU/250K上下文；后者装配2691K对4373K tokens。</td>
+<td>推理重试、上下文、反馈/回滚机会、原生CAD许可和失败预算均是成本。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-moca">MoCA</a></td>
+<td>减少组件全量交互，保留压缩远端信息。</td>
+<td>32组件单forward1894ms对2018；4组件180ms比146更慢。</td>
+<td>路由开销及25%比例影响实际收益，不以attention节省宣称所有规模更快。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-rattan">Rattan</a> /<a href="awesome.html#p-topflow">TOPFlow</a></td>
+<td>跨层增长或局部后验头改变顶点生成。</td>
+<td><a href="awesome.html#p-rattan">Rattan</a>跨层5.15秒/136.6NFE对breadth-first3.49/89.2，质量更好；达基线训练步数4.9–12倍。</td>
+<td>vertex-stage、训练更新数、整个mesh采样的不同分母分别保留。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-split-scale">Split-and-scale</a> /<a href="awesome.html#p-silsa">SILSA</a></td>
+<td>局部可复用tokenizer与固定384切片两种压缩预算。</td>
+<td>前者训练step1.32秒/73.51GB；后者表述整shape推理.34秒。</td>
+<td>训练step与推理不能直接比较；前者Gaussian膨胀，后者体网格decoder不是免费。</td>
+</tr>
+</tbody>
+</table></main></body></html>

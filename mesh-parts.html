@@ -1,0 +1,185 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mesh-parts</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="直接网格拓扑与部件结构"></span><h1>直接网格、拓扑与部件结构</h1>
+<p>部件可分、表面距离小、拓扑正确和能交互使用，是四个不同的目标。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>生成结构</th>
+<th>结果与预算</th>
+<th>适用边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="awesome.html#p-meshflow">MeshFlow</a></td>
+<td>MeshVAE连续表示顶点/法线/边，邻接距离恢复三角面</td>
+<td>CD2.45×100；约nv/4 latent；1.2秒为特定batch平均协议。</td>
+<td>小边界修补与三环假设不保证一般拓扑；私有600K数据限制等预算复现。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-flashmesh">FlashMesh</a></td>
+<td>结构化推测并行草拟face/vertex/coord，再验证和修正标签</td>
+<td>1.1→1.6B：98.6→180.4 TPS；小模型CD .137→.140退化。</td>
+<td>联合训练与额外参数后的输出分布不等价于无损推测；仓库目前仅文档。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-partdiffuser">PartDiffuser</a></td>
+<td>部件AR、部件内双向离散扩散；依赖PartField排序</td>
+<td>默认每part1024步；63.8→17.1秒需减至256步且CD变差。</td>
+<td>HSSD CD5.364弱于Tree4.522；不能宣称各数据集几何全面提高。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-unipart">UniPart</a></td>
+<td>整体Geom-Seg VecSet＋局部canonical/global双空间细化</td>
+<td>CD .72、F1 92.21；IoU21.99低于XPart31.95。</td>
+<td>合并mesh、四旋转取优抹去部件与姿态问题；不是部件语义准确率。</td>
+</tr>
+<tr>
+<td>评价缺口</td>
+<td>CD/F1仅测表面邻近</td>
+<td>需列阈值、单位、点采样和是否逐部件匹配。</td>
+<td>加非流形率、自交/开口、语义匹配及关节运动测试，避免以整体几何替代结构。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-face">FACE</a></td>
+<td>主Transformer每面1token，面内CausalMLP仍9坐标AR</td>
+<td>ToysHD .067/CD .033；主序列.11。</td>
+<td>81×是主attention的理论计算量缩减，不是端到端时间。图生量化尚不足。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-meshweaver">MeshWeaver</a></td>
+<td>分级voxel-index顶点＋surface scaffold</td>
+<td>压缩.18；cross-KV26.8→30.7token/s；NC .732略弱于Silksong .734。</td>
+<td>输入包括surface体素和局部特征；顶点近表面不等连接无自交。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-meshmosaic">MeshMosaic</a></td>
+<td>patch局部量化、GRU边界、全局点云与量化补偿拼接</td>
+<td>Thingi CD_L2 .052/EF1 .271；ShapeNetHD .037弱于BPT .017。</td>
+<td>每patch额外16384条件点；远程对称和全局拓扑不由局部边界自动保证。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-meshripple">MeshRipple</a></td>
+<td>frontier BFS约束root扩展＋NSCA历史访问</td>
+<td>denseCD48.73较好但HD .1057差于DeepMesh .0893。</td>
+<td>5K面NSCA更慢且精度略低；100K是资源实验，主生成上限20K。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-particulate">Particulate</a> →<a href="awesome.html#p-instruct-particulate">Instruct-Particulate</a></td>
+<td>从自动结构估计到显式关节tree/type/文字/点条件</td>
+<td>Lightwheel mesh模式mIoU .576→.724；GT条件.821。</td>
+<td>额外GT条件不能当同信息；尚缺仿真物理属性和全运动路径无碰撞证明。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-crag">CRAG</a></td>
+<td>共享TripoSG VAE＋组装SE3/整形flow双向交互</td>
+<td>无图完整PartNeXt PA61.67优58.19，但CD3.31差3.10。</td>
+<td>必须匹配有无图/缺件；生成评4626与组装3903不是同一测试集。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-duetcrafter">DuetCrafter</a></td>
+<td>整体四视→部件生成→接触对齐/ARAP</td>
+<td>16例，Geo .822优Procedura .770；无ARAP的Sem略高。</td>
+<td>4步仅单part学生；几何工具和代理调用仍有成本，视觉judge不是碰撞验证。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-toporefine">TopoRefine</a></td>
+<td>修坐标/局部顶点数后重建三角连接</td>
+<td>TaoFlowForge CD3.368→3.138；MeshFix Euler更低却删除大量表面。</td>
+<td>低Euler差不等拓扑正确；前缀slot和GT-count训练/预测数量推理分开。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-cad-bridge">A3PL</a></td>
+<td>token概率×GT数值，经PLM给几何梯度＋GCO</td>
+<td>Text2CAD IR3.57→1.96，mean CD30.50→22.78。</td>
+<td>该软数值不是全词表期望；teacher forcing监督不等推理访问GT。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-cadfit">CADFit</a></td>
+<td>草图先验筛选＋IoU/内核候选验证＋残差布尔</td>
+<td>ABC Hard IoU .662优Cadrille .438；Hard先验加速2.9倍。</td>
+<td>重建程序而非任意创作；有限操作集/预处理、kernel与上游预算要列。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-physforge">PhysForge</a></td>
+<td>离散物理蓝图＋几何/关节联合flow</td>
+<td>全类axis/pivot .164/.096，340关节实例。</td>
+<td>150K PhysDB不是150K精确关节轴；语义物性和真实动力学不可混同。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-muses">Muses</a></td>
+<td>骨架/蒙皮→SLAT组合→风格外观</td>
+<td>30自动例、10人评例；hard分类8%/LLM11%失败分列。</td>
+<td>可骨架化先验、上游资产质量与小样本偏好限制；非严格连接/rig验证。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-spada">SPADA</a></td>
+<td>参数化多文件程序＋黄金几何/约束测试</td>
+<td>装配APR41.9%远低于程序有效97.6%。</td>
+<td>自己的测试过了不等benchmark全过；机械可制造性超出有限测试。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-brep-grounding">FutureCAD</a></td>
+<td>生成feature程序时查询当前B-Rep边面</td>
+<td>高级IR1.01%，primitive F1仅50.23%。</td>
+<td>可执行与选对操作对象是两层；R-F1高也可能几何或参数不对。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-nexus">Nexus</a> /<a href="awesome.html#p-meshy-t2">Meshy T2</a></td>
+<td>显式顶点/边/面flow，对照半边后继和开放边；连接分量不等语义部件。</td>
+<td><a href="awesome.html#p-nexus">Nexus</a> ≤20K面约60秒；Meshy image约6秒/115样本，输入与预算不同。</td>
+<td>无自交、制造可用、语义分部和可动关节均不能由CD或闭合率单独证明。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-brepgaussian">BrepGaussian</a></td>
+<td>50视图+人工SAM面片修正学Gaussian，几何拟合/求交组成B-Rep。</td>
+<td>面片F1 .9040、边F1 .9301；曲线CD5.01优于5.42，曲面4.90差于3.38（表倍率）。</td>
+<td>人工约3分钟/物体；非一一面片匹配，主文未给完整拓扑有效率或测试对象分母。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-swifttailor">SwiftTailor</a></td>
+<td>结构化裁片→GIM→DPT连续几何，再remesh/缝合。</td>
+<td>主表MMD5.31/COV .68；全链14.78秒，含MLLM9.93与后处理4.83。</td>
+<td>0.02秒只是DPT阶段；当前仓库H100复测5.49不是论文5.31，衣片结构不等材料/动态仿真。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-fishuman">FISHuman</a></td>
+<td>多视RGB/normal联合扩散，canonical mesh + 视角变形与共享UV。</td>
+<td>THuman CD .817对PSHuman1.133；A6000约5分视频+2分mesh+10秒UV。</td>
+<td>最终选择正面变形mesh；canonical分离并无唯一性保证，动画rig外接，不是实时4D捕获。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-sare-plus">SARe++</a></td>
+<td>保持碎片几何的合成纹理与对齐latent；reward-guided rigid flow。</td>
+<td>RePAIR PA66.89/CD6.85对SARe24.68/22.36；5120查询约0.9秒。</td>
+<td>reward使用GT监督，非无标注自验证；四项奖励的精确权重另见补充说明，不能仅按正文重建全部训练配置。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-moca">MoCA</a> /<a href="awesome.html#p-forest-trees">StructParts</a></td>
+<td>组件压缩路由，对照局部/全局RoPE复用完整shape先验。</td>
+<td><a href="awesome.html#p-moca">MoCA</a>物体CD .1010，但Self-IoU .0125劣PartPacker .0120<a href="awesome.html#p-forest-trees">StructParts</a>单图CD .045劣X-Part .043。</td>
+<td>GT部件布局、预测scaffold、实例mask及专业训练数据不同；整体CD可能掩盖part错配。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-topflow">TOPFlow</a> /<a href="awesome.html#p-rattan">Rattan</a></td>
+<td>非空占据后验均值的连续flow，对照跨深度离散octree/edge增长。</td>
+<td>Toys40K CD分别2.07/1.46；均以控制重实现<a href="awesome.html#p-nexus">Nexus</a>作为主要对照，非官方checkpoint。</td>
+<td><a href="awesome.html#p-topflow">TOPFlow</a>精确仅局部有限求和<a href="awesome.html#p-rattan">Rattan</a>边只能增加，3-clique可能非面且无朝向。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-bimotion">BiMotion</a></td>
+<td>固定mesh顶点位移转16控制点B-spline，形状/text条件flow再回投轨迹。</td>
+<td>A1004.383秒，20例感知/人评；SC .948稍低 .951但动态.800高 .100。</td>
+<td>任意输出帧数是重采样，不是无限动作规划；固定拓扑、不保证真实关节/动力学。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-articad">ArtiCAD</a></td>
+<td>早期connector规划+FreeCAD树形关节，局部回滚和经验good/issue检索。</td>
+<td>120任务编译100%；去经验重试3.1→4.4，但Detail2.94略优full2.92。</td>
+<td>运动judge关键帧不等全程碰撞或载荷验证；不采用缺概率假设的普遍重试复杂度保证。</td>
+</tr>
+</tbody>
+</table></main></body></html>

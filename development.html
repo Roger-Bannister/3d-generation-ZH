@@ -1,0 +1,971 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>development</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="发展重点与时间线"></span><h1>发展重点与时间线</h1>
+<p>概述分别标注稿件/提交、所读版本与会议/出版事件，精确日期及录用/发表状态见逐篇时间，未知字段留空。ICML 2026会期为2026-07，PMLR 306论文集日期为2026-09-29；NeurIPS 2026录用条目的2026-12为会期。LATTICE报告提交日为2025-11-24，首次公开日期字段留空。Meshy T2首稿2026-07-28、所读v3为2026-08-12。</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>代表路线</th>
+<th>发展重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023-05 → NeurIPS 2023-12</td>
+<td>ProlificDreamer / VSD</td>
+<td>分布层score蒸馏与有限粒子近似；小时级优化的理论/实际差距。</td>
+</tr>
+<tr>
+<td>2024-11 → ICCV 2025-10</td>
+<td>DiffusionGS</td>
+<td>把可渲染三维预测嵌入RGB扩散过程；混合物体和场景监督。</td>
+</tr>
+<tr>
+<td>2024-12 → CVPR 2025-06</td>
+<td>TRELLIS / SLAT</td>
+<td>稀疏局部latent、两个生成阶段和多个decoder奠定后续表示/mesh工作基础。</td>
+</tr>
+<tr>
+<td>2025-03 → ICCV 2025-10</td>
+<td>Hi3DGen</td>
+<td>法线桥接与细节数据；中间条件质量开始影响最终几何。</td>
+</tr>
+<tr>
+<td>2025-05 → CVPR 2026-06</td>
+<td>UniTEX</td>
+<td>多视二维先验与三维连续texture field结合；尚非去除2D流程。</td>
+</tr>
+<tr>
+<td>2025-07 → ICCV 2025-10</td>
+<td>L²-VSD</td>
+<td>修正LoRA与3D状态的更新错位；更低去噪loss不必然更好的3D。</td>
+</tr>
+<tr>
+<td>2025-09 → CVPR Findings 2026-06</td>
+<td>UniLat3D</td>
+<td>单flow统一几何/外观，仍需稀疏decoder；首次预印本、会议月和记录公开时间分开。</td>
+</tr>
+<tr>
+<td>2025-09 → CVPR 2026-06</td>
+<td>M3DLayout</td>
+<td>多源文本布局的密度/细粒度控制；布局、资产检索和物体几何生成分别评价。</td>
+</tr>
+<tr>
+<td>2025-11—12（LATTICE为报告提交月） → CVPR 2026-06</td>
+<td>LATTICE / O-Voxel / NaTex / MatLat / TEXTRIX</td>
+<td>查询结构、原生属性和材质latent成为高分辨率路线；应分别计算前置与解码成本。</td>
+</tr>
+<tr>
+<td>2025-11—12 → CVPR 2026-06</td>
+<td>FlashMesh / PartDiffuser / UniPart</td>
+<td>直接mesh的效率、部件顺序与几何/分割联合建模；表面指标不能替代结构评价。</td>
+</tr>
+<tr>
+<td>2025-12 → CVPR 2026-06</td>
+<td>AR3D-R1 / WonderZoom</td>
+<td>偏好/策略优化与多尺度持久状态扩大了应用问题，也暴露judge和时间口径限制。</td>
+</tr>
+<tr>
+<td>2025-12—2026-06</td>
+<td>Particulate → Instruct-Particulate</td>
+<td>从自动部件/关节估计转向显式运动规格和异质监督；控制条件与simulation-ready要分开。</td>
+</tr>
+<tr>
+<td>2025-12 → NeurIPS 2026-12（已录用）</td>
+<td>MoCA</td>
+<td>用组件压缩路由拓展部件/场景规模，实际小规模路由开销与实例mask条件进入对照。</td>
+</tr>
+<tr>
+<td>2026-01—03 → CVPR 2026-06</td>
+<td>Gen3R / Points-to-3D / TIGON / TopoMesh / Extend3D</td>
+<td>教师几何latent、观测先验、跨模态桥接、拓扑解码与场景扩展；评价需同时追踪观测成本和几何误差。</td>
+</tr>
+<tr>
+<td>2026-01 → CVPR 2026-06</td>
+<td>ShapeR / Muses</td>
+<td>从真实观测点/相机补全对象，或以骨架重组创作；度量恢复与开放创作采用不同证据。</td>
+</tr>
+<tr>
+<td>2026-01—03 → CVPR 2026-06</td>
+<td>ELITE / BiMotion / NAS3R</td>
+<td>从头像先验适配、B-spline运动latent到预测相机自监督，区分表示、监督与真正完整时延。</td>
+</tr>
+<tr>
+<td>2026-02—07（已知首稿） → ICML 2026-07；论文集2026-09</td>
+<td>CRAG / TIMI / HIVE-3D / CADFit / A3PL</td>
+<td>把几何先验接入装配、实例分离和程序恢复；条件证据与局部错误修复成为比较中心。</td>
+</tr>
+<tr>
+<td>2026-02 → ICML 2026-07；论文集2026-09</td>
+<td>ProCAD</td>
+<td>先检测模糊规范并问清尺寸，再生成程序；模拟用户和真实人测的性能差距进入评估。</td>
+</tr>
+<tr>
+<td>2026-02 → CVPR 2026-06</td>
+<td>SAGE</td>
+<td>把仿真验证接入编辑循环，场景/演示扩增后的策略成功成为独立终点。</td>
+</tr>
+<tr>
+<td>2025-12（VRSketch2Shape）/2026-02（BrepGaussian） → CVPR 2026-06</td>
+<td>BrepGaussian / VRSketch2Shape</td>
+<td>人工面片、50视图或GT吸附草图为几何约束，真实自由输入另行检验。</td>
+</tr>
+<tr>
+<td>2026-03 → CVPR 2026-06</td>
+<td>Pano3DComposer / MANSION</td>
+<td>全景对象坐标对齐与多楼层拓扑约束分别推进；对齐速度、可达与长程任务不混用。</td>
+</tr>
+<tr>
+<td>2026-04 → CVPR 2026-06</td>
+<td>LaviGen / FreeScale / HOG-Layout</td>
+<td>累积三维状态、自rollout教师、虚拟视角图和层级力约束，体现不同空间接口。</td>
+</tr>
+<tr>
+<td>2025-10（CUPID）/2025-11（NI-Tex）/2026-04（HandDreamer） → CVPR 2026-06</td>
+<td>HandDreamer / CUPID / NI-Tex</td>
+<td>骨架先验、相机形状联合建模与材质分支拓展条件；源码版本和伪GT需单列。</td>
+</tr>
+<tr>
+<td>2026-05 → ICML 2026-07；论文集2026-09</td>
+<td>PhysForge</td>
+<td>由物性蓝图连接离散关节型和连续轴/限位；数据标注粒度与仿真证据分开。</td>
+</tr>
+<tr>
+<td>2026-05 → CVPR 2026-06</td>
+<td>GaussianZoom</td>
+<td>已知相机低清观测约束生成式LoD，超出真实分辨率后的评价转为无参考感知指标。</td>
+</tr>
+<tr>
+<td>2026-06 → EMNLP 2026-10</td>
+<td>IterCAD (Hu et al.)</td>
+<td>尺寸反馈、轨迹训练与含失败的容差曲线，让原生CAD闭环评价更具体。</td>
+</tr>
+<tr>
+<td>2026-07（ICML会期）；FutureCAD首稿2026-03；论文集2026-09</td>
+<td>FutureCAD / HiCAD / SAMT / SPADA / 3D MeanFlow</td>
+<td>B-Rep操作数、图/体积奖励、脸域几何纹理和确定性约束测试扩展接口；未核首次日期的条目不倒推提交时间。</td>
+</tr>
+<tr>
+<td>Nexus首稿/TOG：2026-07；Meshy T2首稿：2026-07，所读v3：2026-08</td>
+<td>Nexus / Meshy T2</td>
+<td>由压缩latent进一步显式建模顶点、面和半边后继；首挂、修订和正式出版时间分开。</td>
+</tr>
+<tr>
+<td>2026-08—10</td>
+<td>RA-CAD / IterCAD (Wu et al.) / CADWorld / SightCAD</td>
+<td>批评学习、自读代码修订、原生文档验收与候选视图预算，分别辨认反馈和成功定义。</td>
+</tr>
+<tr>
+<td>2026-10</td>
+<td>BrickWright</td>
+<td>把连接件、碰撞与支撑反馈纳入工具循环，但valid不等真实承载与构建可行性。</td>
+</tr>
+<tr>
+<td>2026-09—11 → NeurIPS 2026-12（已录用）</td>
+<td>HilbertGen-3D / StructParts / SILSA / Split-and-scale / DirectUV</td>
+<td>密度条件、双坐标、切片、局部容量和表面坐标分别改变表示接口；重建、生成、全局结构分开验证。</td>
+</tr>
+<tr>
+<td>2026-11</td>
+<td>Spe3DUp</td>
+<td>条件轨迹蒸馏与解码/简化协同；从DiT阶段倍速转向完整可用资产成本。</td>
+</tr>
+<tr>
+<td>2026-11</td>
+<td>Parametric CAD Bench / CadMAGEDDON / WorkflowCAD</td>
+<td>原生参数结构、几何拟合与工作流反馈共同推进；编辑继承、反馈机会和预算成为核心比较轴。</td>
+</tr>
+<tr>
+<td>TOPFlow/Rattan：2026-11预印本；Mesh BDF：2026-06首稿/NeurIPS 2026-12录用</td>
+<td>TOPFlow / Rattan / Mesh BDF</td>
+<td>由局部占据后验、离散增长和连续表面拓扑场三条路线连接顶点与面；有限后验精确不等全局保证。</td>
+</tr>
+<tr>
+<td>2026-12</td>
+<td>BLIP-3D / DuetCrafter / TopoRefine / ContiStyle3D / Wayfarer</td>
+<td>共享条件接口、几何工具、顶点分配、载体相关风格控制和历史状态修复；新预印本证据规模与公开实现范围同时标注。</td>
+</tr>
+<tr>
+<td>2026-12</td>
+<td>SARe++</td>
+<td>纹理对齐与GT reward后训练连接碎片装配，主要结果与未获取的奖励实现细节分开。</td>
+</tr>
+</tbody>
+</table>
+<span id="逐篇时间"></span><h2>逐篇时间</h2>
+<table>
+<thead>
+<tr>
+<th>首次预印本</th>
+<th>会议年月</th>
+<th>论文</th>
+<th>研究问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023-05-25</td>
+<td>2023-12 · NeurIPS 2023</td>
+<td><a href="awesome.html#p-prolificdreamer">ProlificDreamer / VSD</a></td>
+<td>将3D参数视作分布，用可训练render-score减去预训练图像score，推广单点SDS。</td>
+</tr>
+<tr>
+<td>2024-11-21</td>
+<td>2025-10 · ICCV 2025</td>
+<td><a href="awesome.html#p-diffusiongs">DiffusionGS</a></td>
+<td>把Gaussian预测与可微渲染放进每个图像去噪步，共同学习物体和场景先验。</td>
+</tr>
+<tr>
+<td>2024-12-02</td>
+<td>2025-06 · CVPR 2025</td>
+<td><a href="awesome.html#p-trellis">TRELLIS / SLAT</a></td>
+<td>用稀疏体素上的局部latent联合承载几何/外观，并以专用decoder输出Gaussian、RF或mesh。</td>
+</tr>
+<tr>
+<td>2025-03-28</td>
+<td>2025-10 · ICCV 2025</td>
+<td><a href="awesome.html#p-hi3dgen">Hi3DGen / Normal Bridging</a></td>
+<td>用法线作为RGB到三维几何的中间接口，并把法线监督加入latent生成训练。</td>
+</tr>
+<tr>
+<td>2025-05-29</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-unitex">UniTEX / LTM</a></td>
+<td>将二维多视图纹理投影后，在triplane-cube颜色函数中补全遮挡；用同一粗纹理分别比较全UV、不可见区域和纯场查询。</td>
+</tr>
+<tr>
+<td>2025-06-23</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-pritti">PrITTI</a></td>
+<td>以三维物体原语与地面栅格联合潜空间生成/编辑城市语义布局；照片级街景是额外ControlNet输出。</td>
+</tr>
+<tr>
+<td>2025-07-13</td>
+<td>2025-10 · ICCV 2025</td>
+<td><a href="awesome.html#p-l2-vsd">L²-VSD / Linearized Lookahead</a></td>
+<td>诊断VSD两网络更新错位，只保留LoRA一步lookahead的一阶修正以减轻过拟合。</td>
+</tr>
+<tr>
+<td>2025-09-24</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-meshmosaic">MeshMosaic</a></td>
+<td>以局部量化、已生成边界和整体点云条件逐patch生成，再拼装大网格。</td>
+</tr>
+<tr>
+<td>2025-09-28</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-m3dlayout">M3DLayout / Text-to-Layout</a></td>
+<td>把真实扫描、专业设计和程序场景整合为结构化文本—布局数据，比较扩散与自回归生成。</td>
+</tr>
+<tr>
+<td>2025-09-29</td>
+<td>2026-06 · CVPR 2026 Findings</td>
+<td><a href="awesome.html#p-unilat3d">UniLat3D / Geometry-Appearance UniLat</a></td>
+<td>把几何占据与外观压入稠密紧凑latent，以单一flow生成后再稀疏解码GS或mesh。</td>
+</tr>
+<tr>
+<td>2025-10-23</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-cupid">CUPID</a></td>
+<td>联合生成canonical物体与相机对应场，PnP后用像素对齐条件细化；可见面准确与完整形状语义评测分开。</td>
+</tr>
+<tr>
+<td>2025-11-13</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-log3d">LoG3D / LoG-VAE</a></td>
+<td>把高分辨UDF切成重叠局部块，用卷积保细节、稀疏Transformer传播全局上下文。</td>
+</tr>
+<tr>
+<td>2025-11-18</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-language-constrain">VLM3D / Differentiable Critic</a></td>
+<td>用多视渲染下Yes/No log-odds作可微语义与几何反馈，连接SDS优化和三维采样引导。</td>
+</tr>
+<tr>
+<td>2025-11-19</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-flashmesh">FlashMesh</a></td>
+<td>在hourglass自回归网格中并行起草未来坐标，并通过顶点共享修正和骨干验证减少串行前向。</td>
+</tr>
+<tr>
+<td>2025-11-20</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-natex">NaTex</a></td>
+<td>联合几何与颜色VAE，使逐点配对条件约束原生三维颜色latent。</td>
+</tr>
+<tr>
+<td>2025-11-24</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-yocity">Yo’City</a></td>
+<td>层级城市规划接并行等距图转三维，并以语义距离目标选择新增街区；扩展质量以有限步数评测。</td>
+</tr>
+<tr>
+<td>2025-11-24</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-partdiffuser">PartDiffuser</a></td>
+<td>部件间自回归、部件内离散扩散，分别提供全局和局部点云条件。</td>
+</tr>
+<tr>
+<td>2025-11-24</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-nitex">NI-Tex</a></td>
+<td>跨姿态/拓扑衣物参考图生成PBR视图并迭代烘焙，区分真实材料恢复与合成MR监督。</td>
+</tr>
+<tr>
+<td>未确认</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-lattice">LATTICE / VoxSet</a></td>
+<td>用粗几何可获得的体素中心作为query，让连续latent同时具备全局紧凑性与位置结构。</td>
+</tr>
+<tr>
+<td>2025-11-25</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-majutsucity">MajutsuCity / Layout-Asset-Material</a></td>
+<td>将城市语义布局与楼高先生成，再以独立资产和材质组装可编辑城市。</td>
+</tr>
+<tr>
+<td>2025-11-26</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-calitex">CaliTex / PAA + CRA</a></td>
+<td>让参考外观经几何条件路由，并按3D部件限制跨视attention，减少错贴与接缝。</td>
+</tr>
+<tr>
+<td>2025-11-27</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-fast3dcache">Fast3Dcache / PCSC+SSC</a></td>
+<td>按占据变化预测缓存配额，再用速度与相邻速度差选择稳定token，比较稀疏结构阶段的质量、FLOPs和实测吞吐。</td>
+</tr>
+<tr>
+<td>2025-12-02</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-textrix">TEXTRIX</a></td>
+<td>在表面邻域存原生属性grid，以同空间稀疏参考条件学习纹理与分部标签。</td>
+</tr>
+<tr>
+<td>2025-12-04</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-vrsketch">VRSketch2Shape</a></td>
+<td>保留三维草图的笔画与点序，合成预训练后少量真实微调；自由手绘与贴参考表面采集分开。</td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-meshripple">MeshRipple / Frontier AR</a></td>
+<td>BFS frontier约束面增长，结合稀疏历史attention与下一root指针减少截断AR的破面。</td>
+</tr>
+<tr>
+<td>2025-12-08</td>
+<td>2026-12 · NeurIPS 2026</td>
+<td><a href="awesome.html#p-moca">MoCA</a></td>
+<td>组件路由以重要部件完整tokens和其余压缩tokens交互，扩到32组件；小规模路由开销仍可能更慢。</td>
+</tr>
+<tr>
+<td>2025-12-09</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-wonderzoom">WonderZoom</a></td>
+<td>按尺度追加Gaussian surfel，在放大探索时生成新语义细节并控制跨尺度显示。</td>
+</tr>
+<tr>
+<td>2025-12-09</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-photo3d">Photo3D / Photo3D-MV</a></td>
+<td>用生成式四视图增强数据和宽松感知监督，为不同三维生成/纹理范式补真实感细节。</td>
+</tr>
+<tr>
+<td>2025-12-10</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-unipart">UniPart / Geom-Seg VecSet</a></td>
+<td>在整体latent中联合生成几何与部件分割，再以双坐标空间细化每个部件。</td>
+</tr>
+<tr>
+<td>2025-12-11</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-scenemaker">SceneMaker</a></td>
+<td>将单图场景生成拆成去遮挡、独立资产生成与联合位姿/尺度估计，记录开放集数据的室内性能代价。</td>
+</tr>
+<tr>
+<td>2025-12-11</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-rl-investigation">AR3D-R1 / Hi-GRPO</a></td>
+<td>系统比较三维AR奖励和策略更新，再把语义规划与细节生成拆成两级组相对训练。</td>
+</tr>
+<tr>
+<td>2025-12-12</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-particulate">Particulate / PAT</a></td>
+<td>从已有静态mesh推断刚性部件、运动树和关节约束；生成mesh是上游输入应用。</td>
+</tr>
+<tr>
+<td>2025-12-16</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-native-compact">O-Voxel / SC-VAE</a></td>
+<td>从原生网格和PBR属性学习16倍空间压缩稀疏latent，减少高分辨三维生成token。</td>
+</tr>
+<tr>
+<td>2025-12-19</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-matlat">MatLat / MatVAE</a></td>
+<td>以与RGB先验相容的单一PBR latent代替分开编码，并同时约束token到像素的局部对应。</td>
+</tr>
+<tr>
+<td>2025-12-20</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-matspray">MatSpray / Neural Merger</a></td>
+<td>从多观测图逐对象逆渲染重建可重光照材质，以受限融合统一二维材质预测。</td>
+</tr>
+<tr>
+<td>2026-01-06</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-muses">Muses / Skeleton-to-SLAT Composition</a></td>
+<td>以骨架作为创作接口，组合已生成生物部件的三维latent，再统一风格。</td>
+</tr>
+<tr>
+<td>2026-01-07</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-gen3r">Gen3R</a></td>
+<td>把重建模型的几何token变成可生成latent，与视频外观latent共同去噪。</td>
+</tr>
+<tr>
+<td>2026-01-14</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-affostruction">Affostruction</a></td>
+<td>RGBD生成补全接三维affordance与主动观测，记录GT最差初始视图和八视图时随机策略追平。</td>
+</tr>
+<tr>
+<td>2026-01-15</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-elite">ELITE</a></td>
+<td>以视频身份重建为目标，学习Mesh2Gaussian初始化，再用真实帧与单步增强视图两阶段适配，区分每图增强和每身份头像成本。</td>
+</tr>
+<tr>
+<td>2026-01-16</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-shaper">ShapeR / Metric Multimodal VecSet</a></td>
+<td>用带尺度SLAM点、相机与图像共同补全对象，提升杂乱实拍条件下的生成重建。</td>
+</tr>
+<tr>
+<td>2026-01-22</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-actionmesh">ActionMesh / Temporal 3D</a></td>
+<td>先用时序三维扩散预测独立shape，再以时序AE把它们变成固定拓扑参考mesh的变形。</td>
+</tr>
+<tr>
+<td>2026-02-03</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-clarifycad">ProCAD / Clarify Before You Draw</a></td>
+<td>先确认遗漏或矛盾的尺寸，再把规范交给CAD编码器，比较澄清质量与最终几何。</td>
+</tr>
+<tr>
+<td>2026-02-10</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-sage">SAGE / Simulation-in-the-Loop Scene Agent</a></td>
+<td>把视觉评论与Isaac稳定检查放进场景编辑循环，并量测生成数据的策略训练收益。</td>
+</tr>
+<tr>
+<td>2026-02-21</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-bimotion">BiMotion</a></td>
+<td>固定mesh顶点轨迹压成B-spline控制点再生成motion latent，可重采样帧率，但不生成任意长新语义动作。</td>
+</tr>
+<tr>
+<td>2026-02-23</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-tehor">TeHOR</a></td>
+<td>以单图重建为目标，将文本SDS、局部接触和碰撞约束用于人—物Gaussian联合优化，分开解释mesh后处理与接触端点。</td>
+</tr>
+<tr>
+<td>2026-02-24</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-brepgaussian">BrepGaussian</a></td>
+<td>用多视图监督逐对象重建带面片/边缘标签的Gaussian点，再拟合B-Rep；主结果含每对象人工修正面片。</td>
+</tr>
+<tr>
+<td>2026-02-26</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-gifsplat">GIFSplat</a></td>
+<td>共享权重前馈修正Gaussian，用观测残差和冻结DIFIX提示迭代更新；推理无反传不等于一次网络调用。</td>
+</tr>
+<tr>
+<td>2026-02-26</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-crag">CRAG / Joint Flow</a></td>
+<td>以双向耦合flow同时恢复碎片位姿和补全整体形状，让生成先验与部件证据相互约束。</td>
+</tr>
+<tr>
+<td>2026-03-01</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-rng">RnG / KV-3D</a></td>
+<td>以重建引导的因果attention把源图KV变成可重复查询的隐式几何/外观状态。</td>
+</tr>
+<tr>
+<td>2026-03-02</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-face">FACE / Face ARAE</a></td>
+<td>把一张三角面压为主Transformer的单token，再以轻量CausalMLP逐坐标解码。</td>
+</tr>
+<tr>
+<td>2026-03-06</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-pixarmesh">PixARMesh</a></td>
+<td>把局部深度点云、像素特征和全场景上下文注入AR模型，在一条序列预测pose与原生mesh。</td>
+</tr>
+<tr>
+<td>2026-03-06</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-pano3dcomposer">Pano3DComposer / Alignment-VGGT</a></td>
+<td>全景先分对象，生成各自几何，再学习跨坐标对齐并合成背景高斯。</td>
+</tr>
+<tr>
+<td>2026-03-12</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-mansion">MANSION / Verified Multi-Floor Layout</a></td>
+<td>将多层建筑拆为语义拓扑与受约束空间生长，保留垂直核心并支持任务前置编辑。</td>
+</tr>
+<tr>
+<td>2026-03-16</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-mv2uv">MV2UV</a></td>
+<td>把生成多视图作为UV扩散的语义参考，直接补全遮挡纹理而非只做回投影。</td>
+</tr>
+<tr>
+<td>2026-03-19</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-swifttailor">SwiftTailor</a></td>
+<td>VLM纸样预测接语义/缝合几何图，前馈构造衣物网格；0.02秒构造与14.78秒完整管线分别记录。</td>
+</tr>
+<tr>
+<td>2026-03-19</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-points-to-3d">Points-to-3D</a></td>
+<td>把可见点云编码为结构latent与mask，在补全缺失几何时显式使用观测区域。</td>
+</tr>
+<tr>
+<td>2026-03-19</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-customtex">CustomTex</a></td>
+<td>多参考实例mask引导UV纹理的VSD与超分梯度，保留48小时逐场景优化预算及RGB纹理能力边界。</td>
+</tr>
+<tr>
+<td>2026-03-22</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-tigon">TIGON</a></td>
+<td>让文本语义补充低信息视角图像，用双路DiT的逐层桥接联合生成三维资产。</td>
+</tr>
+<tr>
+<td>2026-03-25</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-topomesh">TopoMesh / Topo-VAE</a></td>
+<td>先统一网格到DMC拓扑格式，再直接监督连接、顶点和法线，补足渲染监督对锐边的欠约束。</td>
+</tr>
+<tr>
+<td>2026-03-29</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-none-all">NAS3R</a></td>
+<td>多视图自监督恢复Gaussian、相机和深度，以预测相机NVS损失学习几何；作为生成表示与监督的邻近重建路线。</td>
+</tr>
+<tr>
+<td>2026-03-31</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-extend3d">Extend3D</a></td>
+<td>扩展物体生成器latent并耦合重叠patch，用部分几何与全图优化约束大场景。</td>
+</tr>
+<tr>
+<td>2026-04-06</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-handdreamer">HandDreamer</a></td>
+<td>MANO形状初始化、同视角骨架ControlNet与渐退轮廓修正分别约束NeRF；把文字对齐、几何先验和mesh导出后的rig分开评价。</td>
+</tr>
+<tr>
+<td>2026-04-09</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-geometric-stylization">Image-Guided Geometric Stylization</a></td>
+<td>风格LoRA引导逐面Jacobian与全局Poisson重建；部件cage先调大结构，再细化表面，并独立评价选区外位移和形变有效性。</td>
+</tr>
+<tr>
+<td>2026-04-12</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-hoglayout">HOG-Layout / Hierarchical Force Optimization</a></td>
+<td>按支撑关系分层放置物件，以布局规则检索与分轴约束力缩短优化。</td>
+</tr>
+<tr>
+<td>2026-04-12</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-freescale">FreeScale / Certainty-Aware View Graph</a></td>
+<td>从重建高斯中选择互补虚拟视角，以生成修复数据扩展NVS训练与场景重建。</td>
+</tr>
+<tr>
+<td>2026-04-13</td>
+<td>2026-04 · arXiv</td>
+<td><a href="awesome.html#p-articad">ArtiCAD</a></td>
+<td>先设计连接坐标再分别生成FreeCAD零件，局部回滚和经验检索支持可编辑树形装配；运动主要由judge看关键帧评价。</td>
+</tr>
+<tr>
+<td>2026-04-17</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-ar-layout">LaviGen / Dual-Guidance Self-Rollout</a></td>
+<td>把逐物件布局写成累积三维占据状态，用整体与逐步教师共同纠正自回归误差。</td>
+</tr>
+<tr>
+<td>2026-04-22</td>
+<td>2026-12 · NeurIPS 2026</td>
+<td><a href="awesome.html#p-dreamcubed">Dream-Cubed</a></td>
+<td>直接在Minecraft离散方块上生成/保留硬约束；渲染偏好与可玩/内部结构分别评价。</td>
+</tr>
+<tr>
+<td>2026-05-02</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-cadfit">CADFit / Residual Program Fitting</a></td>
+<td>用几何候选、CAD内核验证和残差布尔优化，把已有mesh转为可编辑构造程序。</td>
+</tr>
+<tr>
+<td>2026-05-06</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-physforge">PhysForge / KineVoxel Injection</a></td>
+<td>把部件物理蓝图与连续关节参数分开预测，并在生成latent内联合实现。</td>
+</tr>
+<tr>
+<td>2026-05-18</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-gaussianzoom">GaussianZoom / Geometry+Semantic LoD</a></td>
+<td>从已知多视低清观测重建，再沿尺度添加可跨视角保持的生成细节。</td>
+</tr>
+<tr>
+<td>2026-05-19</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-sphericaldreamer">SphericalDreamer / Panorama Fusion</a></td>
+<td>将多层全景生成的点云拼成相连空间，以图像补全和深度调和融合支持多位置全向浏览。</td>
+</tr>
+<tr>
+<td>2026-06-03</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-meshweaver">MeshWeaver</a></td>
+<td>以表面稀疏体素作顶点嵌入、局部预测条件和生成支架，逐顶点编织mesh。</td>
+</tr>
+<tr>
+<td>2026-06-11</td>
+<td>2026-10 · EMNLP 2026</td>
+<td><a href="awesome.html#p-itercad-emnlp">IterCAD (Hu et al.)</a></td>
+<td>工程图/编辑的原生CAD闭环，用有效率和包含失败的CD-TR衡量；与同名program-repair预印本区分。</td>
+</tr>
+<tr>
+<td>2026-06-12</td>
+<td>2026-06 · arXiv</td>
+<td><a href="awesome.html#p-instruct-particulate">Instruct-Particulate</a></td>
+<td>以明确部件描述、运动树和可选点prompt消除标注粒度歧义，让异质弱监督支持关节资产生成。</td>
+</tr>
+<tr>
+<td>2026-06-30</td>
+<td>2026-12 · NeurIPS 2026</td>
+<td><a href="awesome.html#p-mesh-bdf">Mesh BDF</a></td>
+<td>把三角面重心最大权重场作为拓扑信号，复用TRELLIS.2形状/材质先验；主几何评价以生成稠密mesh为参照。</td>
+</tr>
+<tr>
+<td>2026-07-15</td>
+<td>2026-07 · ACM TOG 2026</td>
+<td><a href="awesome.html#p-nexus">Nexus</a></td>
+<td>顶点八叉树flow与逐顶点拓扑latent分开生成，先边再三角验证；保留坐标量化、定向修正和辅助NC口径疑点。</td>
+</tr>
+<tr>
+<td>2026-07-28</td>
+<td>2026-07 · arXiv</td>
+<td><a href="awesome.html#p-meshy-t2">Meshy T2</a></td>
+<td>连续顶点latent联合边与有向face，双flow图生网格；面数是由顶点预算间接控制，不是任意拓扑的严格公式。</td>
+</tr>
+<tr>
+<td>2026-08-06</td>
+<td>2026-08 · arXiv</td>
+<td><a href="awesome.html#p-ra-cad">RA-CAD</a></td>
+<td>把生成、执行后批评与改写联合做轨迹GRPO，不把独立critic模型或单步纠错与之混同。</td>
+</tr>
+<tr>
+<td>2026-08-25</td>
+<td>2026-08 · arXiv</td>
+<td><a href="awesome.html#p-itercad-repair">IterCAD (Wu et al.)</a></td>
+<td>正交工程图生成中的REVISE/STOP自修订，保留与Hu等EMNLP方法不同的训练数据、状态和反馈定义。</td>
+</tr>
+<tr>
+<td>2026-09-14</td>
+<td>2026-09 · arXiv</td>
+<td><a href="awesome.html#p-cadworld">CADWorld</a></td>
+<td>以保存的原生FreeCAD结构/尺寸/下游产物验收GUI建模，补充只看render或代码可执行的CAD评估。</td>
+</tr>
+<tr>
+<td>2026-09-28</td>
+<td>2026-12 · NeurIPS 2026</td>
+<td><a href="awesome.html#p-directuv">DirectUV</a></td>
+<td>把UV到三维表面的坐标用于DiT多层RoPE；以软条件重生成UV，分别检查接缝、遮挡区域和去噪阶段成本。</td>
+</tr>
+<tr>
+<td>2026-10-08</td>
+<td>2026-10 · arXiv</td>
+<td><a href="awesome.html#p-sightcad">SightCAD</a></td>
+<td>按最终可执行CAD质量选择视图，先看全候选图再筛给生成器；不是只采集K张图的在线主动相机。</td>
+</tr>
+<tr>
+<td>2026-10-15</td>
+<td>2026-12 · NeurIPS 2026</td>
+<td><a href="awesome.html#p-forest-trees">StructParts</a></td>
+<td>把完整形状先验改读为局部/全局双坐标部件，保留GT布局与预测scaffold两种评价。</td>
+</tr>
+<tr>
+<td>2026-10-15</td>
+<td>2026-12 · NeurIPS 2026</td>
+<td><a href="awesome.html#p-hilbertgen">HilbertGen-3D</a></td>
+<td>以多尺度Hilbert质量序列和广义分形维数作为点云扩散条件，推理用训练bank或条件VAE而非测试GT。</td>
+</tr>
+<tr>
+<td>2026-10-22</td>
+<td>2026-10 · arXiv</td>
+<td><a href="awesome.html#p-brickwright">BrickWright</a></td>
+<td>固定砖块库的连接API与独立碰撞/悬空验证闭环，将100%几何有效与真实稳定可搭建区分。</td>
+</tr>
+<tr>
+<td>2026-11-02</td>
+<td>2026-11 · arXiv</td>
+<td><a href="awesome.html#p-cadbench-v3">Parametric CAD Bench v3</a></td>
+<td>100任务评估FreeCAD原生几何与设计规格，连续奖励、可执行、完美任务率和编辑继承分别定义。</td>
+</tr>
+<tr>
+<td>2026-11-12</td>
+<td>2026-12 · NeurIPS 2026</td>
+<td><a href="awesome.html#p-split-scale">Split-and-scale</a></td>
+<td>同一tokenizer分别处理归一化子区域，在可训练显存下提高表示容量；生成另需占据模型与分块自回归。</td>
+</tr>
+<tr>
+<td>2026-11-17</td>
+<td>2026-11 · arXiv</td>
+<td><a href="awesome.html#p-cadmageddon">CADMAGEDDON</a></td>
+<td>让VLM选择目标mesh上已拟合命名实体，几何工具提供精确数值，保留单件/干净mesh与多次尝试边界。</td>
+</tr>
+<tr>
+<td>2026-11-25</td>
+<td>2026-11 · arXiv</td>
+<td><a href="awesome.html#p-spe3dup">Spe3DUp / Faithful Trajectory Distillation</a></td>
+<td>分别蒸馏粗形与细化的条件轨迹，并加速解码和网格简化以避免瓶颈转移。</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>2026-11 · arXiv</td>
+<td><a href="awesome.html#p-topflow">TOPFlow</a></td>
+<td>学255种非空子占据的归一后验，再由精确局部均值驱动连续flow；温度控制不等全局拓扑保证。</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>2026-11 · arXiv</td>
+<td><a href="awesome.html#p-rattan">Rattan</a></td>
+<td>以八叉树展开和边插入两种离散增长flow直接生mesh，跨深度生长提高细节，但已插错边不能撤回。</td>
+</tr>
+<tr>
+<td>2026-11-28</td>
+<td>2026-11 · arXiv</td>
+<td><a href="awesome.html#p-mining-cad">Workflow-CAD</a></td>
+<td>从工程feature/assembly结构抽取可校验workflow，原生CAD闭环与机械运动评估相连；单次原子计划与闭环差异明示。</td>
+</tr>
+<tr>
+<td>2026-12-03</td>
+<td>2026-12 · arXiv</td>
+<td><a href="awesome.html#p-wayfarer">Wayfarer / Consistency-driven Expansion</a></td>
+<td>以累积3DGS为条件逐全景扩展，结合局部修复、历史自由空间约束和检查驱动步长保留已有场景。</td>
+</tr>
+<tr>
+<td>2026-12-03</td>
+<td>2026-12 · arXiv</td>
+<td><a href="awesome.html#p-toporefine">TopoRefine / Vertex Correction</a></td>
+<td>先修正局部顶点数量和坐标，再预测连接，把生成网格的几何错误与拓扑恢复联合处理。</td>
+</tr>
+<tr>
+<td>2026-12-03</td>
+<td>2026-12 · arXiv</td>
+<td><a href="awesome.html#p-sare-plus">SARe++</a></td>
+<td>碎片query对齐几何/纹理，并用完整装配奖励作forward-process后训练；合成纹理与原生扫描证据分列。</td>
+</tr>
+<tr>
+<td>2026-12-03</td>
+<td>2026-12 · arXiv</td>
+<td><a href="awesome.html#p-duetcrafter">DuetCrafter / Hybrid Agentic Modeling</a></td>
+<td>用整体到部件的多视图计划、接触对齐和ARAP工具，让代理协调自由形面与程序几何建模。</td>
+</tr>
+<tr>
+<td>2026-12-03</td>
+<td>2026-12 · arXiv</td>
+<td><a href="awesome.html#p-contistyle3d">ContiStyle3D / Bilinear Latent Surface</a></td>
+<td>在共享稀疏支撑上分别拟合纹理与调色端点，以带交互项的双线性latent曲面连续控制风格强度。</td>
+</tr>
+<tr>
+<td>2026-12-03</td>
+<td>2026-12 · arXiv</td>
+<td><a href="awesome.html#p-blip3d">BLIP-3D / Unified Conditioning</a></td>
+<td>用共享条件接口和分阶段三维latent生成统一文本、单图、多图与PBR纹理任务，并给出去泄漏参考资产评测。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2025-10 · ICCV 2025</td>
+<td><a href="awesome.html#p-ms3d">MS3D / Multi-scale Latents</a></td>
+<td>以多尺度图像特征逐层注入结构化latent，解码连续SDF后单独补纹理。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-vilearn">ViLearn / Visibility Learning</a></td>
+<td>训练时区分可见与隐藏shape token，用共享/不同位置编码改善图像对齐的收敛效率。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-think-then-generate">Thoughtful3D</a></td>
+<td>外部MLLM把语义逐步加入SDS，并以多视反思、候选投票和中间特征对齐修正生成。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-omgtex">OMGTex</a></td>
+<td>单脸图直接生成规范UV，再以纹理landmark能量修正；推理免输入geometry不等训练数据免几何。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-nestwork">Nestwork</a></td>
+<td>在房屋—房间—家具异构图潜空间共同生成整屋布局，并区分可视化修整与未经修整的评测。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-semantic-bias">Semantic Bias Mitigation</a></td>
+<td>以三维质量评估器的词梯度引导提示扩展，再筛选合成text-3D对微调生成器。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-meshflow">MeshFlow / MeshVAE</a></td>
+<td>将顶点、法线和邻接嵌入压到连续latent，以flow并行生成艺术家风格三角网格。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-compact3d">C3G</a></td>
+<td>邻近的前馈重建与语义提升研究：固定2048个Gaussian查询聚合多视角场景，测试时优化后的Gaussian数另计。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-fishuman">FISHuman</a></td>
+<td>RGB/normal双流视频先验配合视角形变和共享UV，最终导出正面视角mesh；完整生成约7分10秒。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-circular-dpo">Circular-DPO</a></td>
+<td>把末阶段偏好改进重新编码成前阶段训练对，跨越离散结构造成的梯度中断。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-06 · CVPR 2026</td>
+<td><a href="awesome.html#p-dataset-bottleneck">GenNOCS/GenOmni</a></td>
+<td>以深度约束批量生成朝向一致资产，再分别评测姿态估计与仿真/真实抓取，保留人工筛选与未成功类别。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-xspecmesh">XSpecMesh / Multi-head SD</a></td>
+<td>以条件cross-attention多头提出后续mesh token，再经骨干阈值验证减少串行解码。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-brep-grounding">FutureCAD / BRepGround</a></td>
+<td>将自然语言操作数查询落到当前B-Rep边/面，连接程序生成与高级CAD操作。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-textmesh4d">TextMesh4D / JDF</a></td>
+<td>把动态显式mesh表示为逐面Jacobian场，经视频先验优化局部形变和全局运动。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-timi">TIMI / ISG+SGU</a></td>
+<td>在冻结图生三维模型中，用实例mask对应的attention约束和稳定梯度更新改善多实例分离。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-scenesmith">SceneSmith / Designer-Critic-Orchestrator</a></td>
+<td>分层合成高密度场景，并将物理后处理、资产路由与人类偏好独立评价。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-spada">SPADA / Test-Driven CAD Assembly</a></td>
+<td>围绕可编辑多文件CAD工作区，以规范、编译观察与确定性测试反复修复。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-samt">SAMT / Face-Specialized Mesh+Texture</a></td>
+<td>先以脸域三维先验生成显式头部mesh，再用六视人脸先验完成纹理。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-intentcad">HiCAD / CMTA+SARL</a></td>
+<td>用草图和完整/部分说明的四任务联合训练，再以执行后的体积与面邻接图奖励优化。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-superquadrics">DoSs / Superquadric Diffusion</a></td>
+<td>直接在显式超二次曲面参数集上扩散，以紧凑几何基元提供部件编辑与参数约束。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-zonegraph">ZoneMaestro / Zone-Graph+Z-GRPO</a></td>
+<td>用功能区图连接局部物件、区域关系与不规则房间边界，再交替训练语义和几何。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-labbuilder">LabBuilder / LabForge+LabGen</a></td>
+<td>以实验流程约束布局，再分别检查资产、导航与模型内安全条件。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-hive3d">HIVE-3D / Hierarchical Voxel SR</a></td>
+<td>从整体粗场景递归细化局部实例，以体素条件和配准保留跨尺度结构。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-gift">GIFT / Geometric Feedback Tuning</a></td>
+<td>将CAD几何验证的成功与近错采样转为离线SFT数据，减少部署时采样依赖。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-cg-mllm">CG-MLLM / TokenAR+BlockAR</a></td>
+<td>联合文本顺序建模和三维latent块生成，把物体理解与几何合成接入双Transformer框架。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-cad-bridge">A3PL / GCO</a></td>
+<td>给CAD自回归参数token加入可微三维点监督，并用语法规则补齐结构token。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-07 · ICML 2026</td>
+<td><a href="awesome.html#p-meanflow3d">3D MeanFlow / PointPlug</a></td>
+<td>将平均速度输运用于点集一步补全/生成，并单独量测接入检测器后的收益。</td>
+</tr>
+<tr>
+<td>—</td>
+<td>2026-12 · NeurIPS 2026</td>
+<td><a href="awesome.html#p-silsa">SILSA</a></td>
+<td>384个重叠轴切片latent结合共享三维anchor，拓扑监督降低平均Betti误差；切片匹配不构成全形状拓扑保证。</td>
+</tr>
+</tbody>
+</table></main></body></html>

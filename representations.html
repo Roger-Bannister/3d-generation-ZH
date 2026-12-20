@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>representations</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="原生三维表示与压缩"></span><h1>原生三维表示与压缩</h1>
+<p>表示的紧凑程度、解码方式与生成器预算共同决定结果。压缩比和单次解码速度不能替代完整生成成本。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>表示与解码</th>
+<th>证据</th>
+<th>边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="awesome.html#p-diffusiongs">DiffusionGS</a></td>
+<td>像素对齐Gaussian；在RGB扩散每步渲染clean视图</td>
+<td>ICCV2025：对象256²/A100约5.8秒；ABO PSNR25.89。</td>
+<td>噪声状态仍是图像；前置文本到图像耗时另计。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-native-compact">O-Voxel</a> / SC-VAE</td>
+<td>Flexible Dual Grid＋体积PBR；结构→几何→材质flow</td>
+<td>Toys4K1024重建F1 .971；decoder .301秒。</td>
+<td>完整1024生成约20秒，不能将.301秒列作生成延迟；仍有三个生成阶段。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-lattice">LATTICE</a></td>
+<td>VoxSet粗体素中心query＋连续SDF/Marching Cubes</td>
+<td>CD8192 2.909、F1 98.53；1024→6144token。</td>
+<td>先获得粗三维模型；&lt;24h是特定主干训练配置，非全部端到端成本。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-topomesh">TopoMesh</a></td>
+<td>点-体素局部attention＋DMC统一与TopoRemesh</td>
+<td>Sharp F1 .932；CD1.882仍差于SparseFlex1.840。</td>
+<td>GT拓扑/pruning用于训练；大幅loss下降消融是单形状过拟合。</td>
+</tr>
+<tr>
+<td>速度口径</td>
+<td>decoder、采样、优化、mesh处理、前置2D分别记</td>
+<td><a href="awesome.html#p-lattice">LATTICE</a>需粗模型；TopoRemesh平均18.5秒。</td>
+<td>分辨率、GPU、batch平均与单例延迟必须匹配。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-trellis">TRELLIS</a> / SLAT</td>
+<td>稀疏DINO局部latent；结构与内容两flow；多decoder</td>
+<td>64³8channel重建PSNR32.74；32³64channel31.85。</td>
+<td>统一latent不代表单阶段或所有输出都用同一监督；多decoder应分别验收。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-log3d">LoG3D</a></td>
+<td>重叠UDF UBlocks＋localConv/global sparse transformer</td>
+<td>Toys1024 NMSE .34、2048 .29；同CD .06。</td>
+<td>高分辨MC仍昂贵，正UDF等值面会偏移/加厚；量化主证据为VAE而非生成FID。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-rng">RnG</a></td>
+<td>源视图KV状态，目标ray query预测RGBD</td>
+<td>213→85ms为单目标视图，full-attention PSNR微高。</td>
+<td>源码bool mask使源状态可缓存；1029目标token硬编码，完整mesh还需多视融合。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-unilat3d">UniLat3D</a></td>
+<td>稀疏特征densify→低分辨dense UniLat→单flow</td>
+<td>正式版GS FD47.68优52.54；mesh32s慢于<a href="awesome.html#p-trellis">TRELLIS</a>21s。</td>
+<td>单latent/单flow不等总链更快；启用FA3两种GS均3s。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-blip3d">BLIP-3D</a></td>
+<td>结构/几何/材质cascade＋Qwen3VL/DINOv3双条件</td>
+<td>joint F .663稍高但材质LPIPS .170差cascade .165，最终保留cascade。</td>
+<td>统一接口不要求所有阶段融合；材质在reference geometry上评。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-superquadrics">DoSs</a></td>
+<td>128×15超二次基元，按体积规范化顺序</td>
+<td>约7KB去噪空间，单例去噪.6s；Chair1-NNA53.80。</td>
+<td>点数自由不等几何复杂度无限；基元预拟合、FPS与硬件不同分开计。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-ms3d">MS3D</a></td>
+<td>hierarchical structured latent＋SAMv2多尺度注入</td>
+<td>GSO F .979/CD .026，多视GT消融PSNR34.08非单图主评20.54。</td>
+<td>重建器&lt;5s不包含Zero123++或文本多视图前置。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-cg-mllm">CG-MLLM</a></td>
+<td>TokenAR/BlockAR＋冻结SpatialVAE</td>
+<td>MLLM组p-FID12.55，但弱于<a href="awesome.html#p-trellis">TRELLIS</a>7.36。</td>
+<td>几何后还有独立材质生成器；3D latent和图像caption输入不可混排。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-meanflow3d">3D MeanFlow</a></td>
+<td>点集平均速度＋形状正则，一步或少步</td>
+<td>Car一步CD1.224，Airplane一步.639较PointFlow.403差。</td>
+<td>点集质量与mesh拓扑/材质无直接等价；5毫秒前向非全链。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-ar-layout">LaviGen</a></td>
+<td>累积voxel场景状态＋目标物identity flag</td>
+<td>双教师自rollout后CF97.3/IB98.6，给定mesh再ICP拟合。</td>
+<td><a href="awesome.html#p-trellis">TRELLIS</a> VAE复用、3B主干从头训练；不是直接复用预训练整网或纹理mesh生成。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-shaper">ShapeR</a></td>
+<td>SLAM点/相机/投影mask→VecSet→SDF mesh</td>
+<td>CD2.375/F1.722；无点条件4.514/.486。</td>
+<td>评价在归一化空间，度量尺度来自上游SLAM；完整自动流水仍使用SAM2清点。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-compact3d">C3G</a></td>
+<td>固定2048查询编码多视图Gaussian，复用几何attention抬升语义；TTO允许densify。</td>
+<td>36视图前馈23.812dB/2K；优化30.250dB/26K。ScanNet mIoU .513对 .503。</td>
+<td>785.35是渲染FPS；语义提升并伴LPIPS .285差于 .250，不是全指标提高。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-nexus">Nexus</a></td>
+<td>八叉树顶点flow + vertex/edge/face多空间latent；边先行、闭三环筛面。</td>
+<td>Toys CD .027 / HD .071；AE面F1 .99994；≤20K面约60秒。</td>
+<td>AE重建与生成结构质量分开；非流形/法线仍需处理，不用定义口径不明的NC辅助值排名。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-meshy-t2">Meshy T2</a></td>
+<td>连续顶点VAE、半边后继与NULL开边、体素scaffold及图像条件flow。</td>
+<td>115图像样本生成成功100%、约6秒；retopo给定GT mesh约3秒。</td>
+<td>F=2V−4只适用于闭连通genus0；非流形训练输入先修复，near-lossless AE不是生成保证。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-mesh-bdf">Mesh BDF</a></td>
+<td>冻结<a href="awesome.html#p-trellis">TRELLIS</a>.2形状/材质，单独生成重心最大权重BDF，再NMS/flood-fill恢复顶点/面。</td>
+<td>主几何评价对生成稠密mesh；512→1024级CD .082→.075，同面数Open3D .112。</td>
+<td>不是以真实输入形状作全部主GT；小面丢交点、自交传播错误，多个独立flow非一次全输出。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-silsa">SILSA</a></td>
+<td>384个轴切片latent→16³/256³体网格→DualMC；VAL在一次velocity内跨block共享状态。</td>
+<td>VAE Betti1.582对SparseFlex1.743；384token、主表.34秒。</td>
+<td>固定token仍需体网格decoder；PH单向匹配与STE不提供完整3D拓扑保证。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-split-scale">Split-and-scale</a></td>
+<td>子区域归一化复用LiTo tokenizer，独立解码/全场损失；生成另以4³占据+分块AR flow。</td>
+<td>32K推理LPIPS .091对简单扩容 .106；训练73.51GB，对大LiTo145.58GB。</td>
+<td>表示扩容与生成预算分开；Gaussian数增加、边界高光接缝和AR不对称仍存在。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-hilbertgen">HilbertGen-3D</a></td>
+<td>多尺度体素质量经Hilbert序列与广义维数，条件bank/VAE供给点云DiT。</td>
+<td>Chair VAE 1-NNA50.25/48.42近50，但COV54.32/54.83低于TopoDiT56.67/57.12。</td>
+<td>广义维数是密度尺度统计，非Betti；Hilbert重排不新增体素信息，指标不是越低越好。</td>
+</tr>
+</tbody>
+</table></main></body></html>

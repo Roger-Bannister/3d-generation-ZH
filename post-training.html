@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>post-training</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="三维偏好对齐与强化学习"></span><h1>三维偏好对齐与强化学习</h1>
+<p>偏好和视觉reward改变了模型偏向。它们是否改善三维结构，需要独立于训练judge的证据。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>信用如何传递</th>
+<th>消融与反例</th>
+<th>评价条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="awesome.html#p-circular-dpo">Circular-DPO</a></td>
+<td>先Flow-DPO阶段2，重编码候选构成阶段1偏好；跨阶段通过数据回流</td>
+<td>IR -.4596→-.3146；只对齐阶段2反而-.5512；MVDream R3D仍弱于DreamReward。</td>
+<td>不是跨体素化的端到端梯度；100测试prompt中30来自3DRewardDB，不能宣称独立提示来源泛化。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-rl-investigation">AR3D-R1</a> / Hi-GRPO</td>
+<td>文本计划/三维token分层优势，低层reward回到高层</td>
+<td>reward组合25.2、算法调整26.5再到Hi-GRPO29.3；三倍迭代会退化。</td>
+<td>六视图取最大可能遗漏坏视角；Toys4K与MME3DR同源，CLIP不足验证机械功能。</td>
+</tr>
+<tr>
+<td>公开实现</td>
+<td><a href="awesome.html#p-circular-dpo">Circular-DPO</a>偏好反馈循环；AR3D作者公开单阶段训练</td>
+<td>按单阶段、双阶段训练和评测分别比较实现覆盖。</td>
+<td>按具体训练阶段与评测入口解释结果。</td>
+</tr>
+<tr>
+<td>独立验证</td>
+<td>固定输入、采样数、训练步和GPU预算</td>
+<td>把人评语义、几何、可动性与reward分开；报告全视图最差值。</td>
+<td>多judge不保证无reward hacking；偏好百分比需明确分母与平局。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-semantic-bias">Semantic Bias Mitigation</a></td>
+<td>评估器词梯度→prompt增强→筛选text-3D微调</td>
+<td>T3多物体Avg28.5→37.5；CFD更多采样也可能更强。</td>
+<td>梯度是judge敏感性而非因果bias；训练/评测prompt隔离未完整说明。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-think-then-generate">Thoughtful3D</a></td>
+<td>外部MLLM规划、反思、候选投票＋SDS/特征对齐</td>
+<td>GaussianDreamer CLIP-L14 27.33→30.39。</td>
+<td>跨视平均CLIP不验证3D一致性；需报告MLLM调用和多候选成本。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-vilearn">ViLearn</a></td>
+<td>训练时可见/隐藏token分组和位置编码</td>
+<td>指标达到同水平约4.4×迭代加速，另一个指标约2.4×。</td>
+<td>这是收敛步数而非推理速度；推理用固定1/3可见比例，非真实visibility测量。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-language-constrain">VLM3D</a></td>
+<td>多视二元query的Yes/No logit差→三维参数/latent梯度</td>
+<td>110prompt GPTEval Overall1268.6优DreamDPO1203.1。</td>
+<td>VLM像素reward不是3D真值；24例native测试有骨干版本描述歧义。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-spe3dup">Spe3DUp</a></td>
+<td>CFG蒸馏后匹配同条件teacher轨迹区间终点</td>
+<td>粗10/细5步；同teacher粗形实验隔离refiner贡献。</td>
+<td>主DMD570GPUh vs FTD1300，延长1400只对该recipe有效；非严格分布保持。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-brep-grounding">FutureCAD</a></td>
+<td>CD截断reward＋序列GSPO</td>
+<td>高级SFT IR42.67→1.01%，R-F1却91.44→85.35。</td>
+<td>token/操作名准确不等参数正确；需保持描述精度和baseline命令集一致。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-intentcad">HiCAD</a></td>
+<td>四任务SFT→GED/体积IoU奖励GSPO</td>
+<td>草图＋部分文字IoU72.39→76.03，IR1.07→.42%。</td>
+<td>随机删句、合成手绘和GT程序文字不覆盖所有真实意图；GED不是机械功能。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-zonegraph">ZoneMaestro</a></td>
+<td>SFT与几何GRPO两轮交替/回灌</td>
+<td>8A100，SFT2epoch/周期、GRPO40步/周期。</td>
+<td>生成的monologue是GT布局反向标注；不能自动视作忠实内部推理或收敛证明。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-sare-plus">SARe++</a></td>
+<td>从监督纹理/几何先验到多候选GT reward筛选及flow后训练。</td>
+<td>Omni随机纹理95.02/.41，对齐纹理97.72/.23；四奖励全开98.82/.21。</td>
+<td>reward依赖GT组装，精确公式/权重仅SI；不能宣称在线自验证或无监督强化。</td>
+</tr>
+<tr>
+<td>WorkflowCAD /<a href="awesome.html#p-brickwright">BrickWright</a></td>
+<td>内核执行/validator反馈给模型，分别使用工作流和连接件工具。</td>
+<td>Workflow同Qwen装配.50对CADDesigner .28；Brick有限512提示可达100%valid。</td>
+<td>工具反馈不是自动等同参数训练；one-shot原子基线与去validator也去render的消融均非纯变量对照。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-itercad-emnlp">IterCAD (Hu et al.)</a></td>
+<td>图纸维度反馈→GSPO；可行prefix mask与单侧advantage截断。</td>
+<td>Draw AUC .61/IR .30%；Edit AUC .54却低于GPT5 .79。</td>
+<td>AUC包含失败而meanCD仅有效；选择性mask有偏，不宣称无偏信用分配或懂机械功能。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-ra-cad">RA-CAD</a></td>
+<td>同policy联合生成/执行后critique/改写，末端tokenF1与CD奖励。</td>
+<td>Text2CAD CD33.35好于IterCAD37.81，但AvgF1 76.57低于77.16（表×100）。</td>
+<td>去critique同时去多轮；不能纯归因批评文字，与8shot通用模型训练条件不同。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-itercad-repair">IterCAD (Wu et al.)</a></td>
+<td>代码历史REVISE/STOP监督与轨迹GRPO，effective code回溯。</td>
+<td>Q3.5 full多轮IoU91.61对单轮89.91；无RL的Q3VL修订28.30反低于初稿37.37。</td>
+<td>正文未显式提供执行器反馈状态，奖励细节另见补充说明；不与Hu等同名方法合并或借用其机制。</td>
+</tr>
+</tbody>
+</table></main></body></html>

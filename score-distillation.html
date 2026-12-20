@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>score-distillation</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="分数蒸馏目标近似与优化代价"></span><h1>分数蒸馏：目标、近似与优化代价</h1>
+<p>围绕LoRA与三维模型的相互作用，区分理论分布目标、有限粒子实现、更新顺序和外部反馈。优化更快或2D loss更低，均不自动意味着几何更正确。</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>梯度/信息来自哪里</th>
+<th>正文证据</th>
+<th>不能混同的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="awesome.html#p-prolificdreamer">ProlificDreamer</a> / VSD</td>
+<td>用图像噪声预测ε_pre−LoRA噪声预测ε_render构造损失梯度项，反传到三维参数。</td>
+<td>100prompt的teacher-render FID118.92→107.02；n1→n4收益较小。</td>
+<td>理想Wasserstein flow与有限粒子/未完全收敛LoRA分开；SDS/VSD的CFG分别100/7.5，非仅改变一个损失；mesh geometry仍选SDS。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-l2-vsd">L²-VSD</a></td>
+<td>LoRA一步更新方向的一阶预测修正</td>
+<td>20prompt FID284.06优VSD301.54；最后层近似可能有floaters。</td>
+<td>更多LoRA步数使去噪loss更低，不必使3D更好；一阶修正仍缺完整分布目标/全局收敛保证。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-think-then-generate">Thoughtful3D</a></td>
+<td>MLLM分步prompt与投票修正render，再回传3D</td>
+<td>Wonder3D CD .1335→.1297，IoU .4025→.4343。</td>
+<td>外部推理/多样本成本需加总；视觉共识与语义feature相近不等几何真值。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-geometric-stylization">Image-Guided Geometric Stylization</a></td>
+<td>风格LoRA和SDS优化面Jacobian，经Poisson恢复mesh</td>
+<td>近似encoder/cage主要图示消融，32人/8例风格排名。</td>
+<td>同为SDS也有新增LoRA训练、近似encoder与局部cage；不应只按扩散backbone比较。</td>
+</tr>
+<tr>
+<td>与偏好后训的接口</td>
+<td><a href="awesome.html#p-circular-dpo">Circular-DPO</a>、<a href="awesome.html#p-rl-investigation">AR3D-R1</a></td>
+<td>前者跨阶段重编码偏好数据，后者在策略内部处理层级优势。</td>
+<td>每个输入的3D参数优化、训练生成器权重、训练judge/LoRA是不同的更新对象。</td>
+</tr>
+<tr>
+<td>统一核查口径</td>
+<td>输出表示、rendering、teacher与条件预算</td>
+<td>同时列3D表面/拓扑、全部视角、人工评价和实际总时长。</td>
+<td>2D生成分布FID不是3D结构验证；解码、候选选择与前置生成都可能转移计算成本。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-language-constrain">VLM3D</a></td>
+<td>SDS−lambda*(zYes−zNo)，保留tensor图像梯度</td>
+<td>110prompt优化约2.2h/A100；native50步约60s。</td>
+<td>可微处理链和decoder是关键；该代码入口对应MVDream优化分支。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-textmesh4d">TextMesh4D</a></td>
+<td>静态SDS/VSD＋动态视频score，更新Jacobian</td>
+<td>Poisson恢复每帧mesh，ARAP与DINO约束形变/语义。</td>
+<td>优化单位和正则改变了几何行为，不能只按teacher模型评判。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-handdreamer">HandDreamer</a></td>
+<td>MANO初始化、骨架ControlNet条件SDS、渐退轮廓约束。</td>
+<td>CLIP28.63对CFD26.62；无CHS28.48；论文初始化15分、SDS45分。</td>
+<td>源码CHS仅乘一次澄清正文重复记号；当前24K配置不等正文10K，理论动机不保证无Janus。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-customtex">CustomTex</a> /<a href="awesome.html#p-tehor">TeHOR</a></td>
+<td>多参考LoRA VSD纹理优化，对照骨架/接触条件SDS交互几何。</td>
+<td><a href="awesome.html#p-customtex">CustomTex</a>高分辨率约48小时<a href="awesome.html#p-tehor">TeHOR</a>接触增加但碰撞不全面改善。</td>
+<td>纹理、多物体几何和接触约束的梯度对象不同；统一CLIP排行会隐藏输出/预算差异。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-elite">ELITE</a></td>
+<td>渲染+参考图的单步增强产生成对新视图/表情监督，再更新3D prior。</td>
+<td>增强单图.3秒对CAP4D18秒；每ID20分钟对400分钟。</td>
+<td>这里适配的是avatar先验，不是VSD的分数LoRA；图像增强速度不能称完整3D生成速度。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-omgtex">OMGTex</a> /<a href="awesome.html#p-directuv">DirectUV</a></td>
+<td>显式UV landmark能量梯度，对照UV DiT内的坐标RoPE。</td>
+<td>前者去梯度PSNR27.22→25.16；后者去SAPE25.13→23.82。</td>
+<td>输出/数据/上游条件不同；少量特定结构消融不能推出通用gradient-guidance优于条件网络。</td>
+</tr>
+</tbody>
+</table></main></body></html>

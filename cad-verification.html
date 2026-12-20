@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cad-verification</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="cad与装配从设计意图到可执行约束"></span><h1>CAD与装配：从设计意图到可执行约束</h1>
+<p>从输入是否明确开始，再检查程序能否执行、几何是否接近目标、操作对象是否正确以及装配约束是否满足。下表按证据接口比较，不按单一CD排名。</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>建模与反馈接口</th>
+<th>正文中的证据</th>
+<th>适用条件与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="awesome.html#p-clarifycad">ProCAD</a></td>
+<td>先ASK/ACCEPT再生成CadQuery</td>
+<td>合成人测IR .9%与12.2%分开；人测与Claude同为12.2%。</td>
+<td>默认用户能提供尺寸，Efficiency是澄清质量；不是无问答创作。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-intentcad">HiCAD</a></td>
+<td>草图/完整或部分文字四任务＋GSPO</td>
+<td>真实手绘IoU43.27，加完整说明73.37。</td>
+<td>模态增加本身提供额外信息，不能把跨模态差值全部归因RL。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-cad-bridge">A3PL</a></td>
+<td>token数值概率映射＋几何损失</td>
+<td>Text2CAD meanCD30.50→22.78、IR3.57→1.96。</td>
+<td>teacher-forcing目标与推理条件分开；语法token监督不能自动保证执行。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-brep-grounding">FutureCAD</a></td>
+<td>当前B-Rep的文本边/面grounding</td>
+<td>高级IR1.01%，grounding F1 50.23%。</td>
+<td>fillet/chamfer/shell需要选对当前实体，不只是生成操作名。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-cadfit">CADFit</a></td>
+<td>已有mesh→候选primitive＋kernelIoU搜索</td>
+<td>ABC Hard IoU .662，903.7→311.8s。</td>
+<td>mesh预处理和有限操作集；恢复程序不等恢复原始设计意图。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-gift">GIFT</a></td>
+<td>训练集GT内核验证＋成功/近错SFT</td>
+<td>Table2单采样IoU .779，SFT .698。</td>
+<td>近错渲染配原GT是去噪，IoU-best消除部分姿态/尺度；离线oracle成本另计。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-spada">SPADA</a></td>
+<td>spec/inspect/agent自测→最终黄金verifier</td>
+<td>partsAPR52.3%、assembly41.9%，远低于有效代码比例。</td>
+<td>自测与benchmark测试严格区分；可编辑接口和参数扰动纳入，但不等全面制造认证。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-crag">CRAG</a> /<a href="awesome.html#p-duetcrafter">DuetCrafter</a></td>
+<td>碎片flow或部件生成＋几何装配工具</td>
+<td>有图/无图、完整/缺件任务分别评pose和geometry。</td>
+<td>视觉mesh装配不必保留参数程序，也不能用CAD APR与它的CD直接混排。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-muses">Muses</a></td>
+<td>骨架/蒙皮区域→latent组合</td>
+<td>组合语义有视觉偏好支持，复杂骨架模块失败8%/11%。</td>
+<td>适合骨架化创作；没有CAD参数接口、rig或连接力学保证。</td>
+</tr>
+<tr>
+<td>证据层级</td>
+<td>执行有效→目标几何→操作/接口→装配/任务</td>
+<td><a href="awesome.html#p-brep-grounding">FutureCAD</a>的R-F1回退、<a href="awesome.html#p-spada">SPADA</a>的APR缺口揭示指标分离。</td>
+<td>IR、CD/IoU、边面选择和任务全通过各自回答不同问题；需要同输入和预算。</td>
+</tr>
+<tr>
+<td>CadMAGEDDON</td>
+<td>mesh实体拟合给数值，视觉agent选策略，残差反馈并保留最佳版本。</td>
+<td>MCB IoU .933对Father .862；无效.67%；BenchCAD2多次尝试20/23达IoU .9。</td>
+<td>输入干净单part mesh；参数字面可改不等设计意图正确；不同内核/体素/重试口径分列。</td>
+</tr>
+<tr>
+<td>Parametric CAD Bench</td>
+<td>100任务创建/编辑/工程图，native FCStd结构与几何gated调和评分。</td>
+<td>13系统1300产物；最高平均61.03是连续评分，不是Pass@1；edit最高39.69。</td>
+<td>同模型不同harness差3.08的CI跨0；最终两文件不证明编辑继承，等价建模可被结构门槛惩罚。</td>
+</tr>
+<tr>
+<td>WorkflowCAD</td>
+<td>检索原生工作流+共享坐标/语义refs；执行、检查效果、回滚。</td>
+<td>200任务中50装配含33驱动/17多姿态；装配.50、运动68.3对 .28/36.3。</td>
+<td>原子基线one-shot无中间观察/回滚，不能纯归因为粒度；运动几何测试非力学安全。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-brickwright">BrickWright</a></td>
+<td>固定17K LDraw连接件、0.1mm内缩碰撞检查、连通支撑图与离散关节姿态。</td>
+<td>512提示，Luna .086→1.0 valid；VQA .6504→.6945，但去validator .6975略高。</td>
+<td>无validator同时移除render；离散valid不等承载/可建造顺序或连续全路径无碰撞。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-brepgaussian">BrepGaussian</a> /<a href="awesome.html#p-sare-plus">SARe++</a></td>
+<td>从面片重建B-Rep，与GT监督碎片刚体组装，输入/输出接口不同。</td>
+<td>前者面片/边F1、曲面CD，后者PA/CD分别可核。</td>
+<td>B-Rep拟合有效性与碎片接触、CAD特征树/机械装配不是同一层级，不能互代验收。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-cadworld">CADWorld</a></td>
+<td>GUI生成保存原生FCStd，task-specific全检查；比较几何、结构和工艺。</td>
+<td>200任务最高17.5%，CAM/FEM/TechDraw全0；单专家参考87%。</td>
+<td>指定feature/工艺会拒绝几何等价方案；GUI200与terminal50不是同一比较，专家非人口统计。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-itercad-emnlp">IterCAD (Hu et al.)</a> /<a href="awesome.html#p-itercad-repair">IterCAD (Wu et al.)</a></td>
+<td>前者尺寸化OCCT反馈+prefix RL，后者target图与代码历史修订。</td>
+<td>不同Draw/Edit与CADExpert数据，AUC-TR/IR和IoU/Exec各按本篇协议。</td>
+<td>同名不等同方法；判停、reward、失败分母和反馈输入逐项辨认，不汇成统一排行榜。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-sightcad">SightCAD</a></td>
+<td>按执行solid IoU学习候选视图与generator，实拍另做对齐/canon。</td>
+<td>TLESS原图mIoUeff8.26低于CADRecode25.66，canon后32.48是新条件。</td>
+<td>先看所有候选图和GT派生可行性；单位归一会移除真实尺寸误差，不能称现场只看K图的制造恢复。</td>
+</tr>
+</tbody>
+</table></main></body></html>

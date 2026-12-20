@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>scene-control</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="条件控制几何补全与场景状态"></span><h1>条件控制、几何补全与场景状态</h1>
+<p>输入条件增加了多少信息，必须和模型的贡献一同报告。大范围、实时渲染、准确几何与可编辑状态也要分别评价。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>新增条件/状态</th>
+<th>正反结果</th>
+<th>控制边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="awesome.html#p-points-to-3d">Points-to-3D</a></td>
+<td>部分点云VAE已知latent＋结构mask，25步补全再25步全局细化</td>
+<td>known-PC F1 .964；scene CD真值条件.025、估计条件.040。</td>
+<td>真值点云比图像基线有更多信息；最终refine不构成严格几何固定。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-tigon">TIGON</a></td>
+<td>文本/图像双flow分支桥接与velocity融合</td>
+<td>Gaussian FD61.59对SimFusion66.78；单图84.62对UniLat85.30。</td>
+<td>front/top/bottom是测试变体，非同时输入三张；冲突条件倾向图像。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-hi3dgen">Hi3DGen</a></td>
+<td>RGB→双流法线估计→法线引导三维latent</td>
+<td>NE21.837/SNE26.628；去DetailVerse后二者变差。</td>
+<td>法线误差和假细节仍会传播；不等于隐藏结构被真实测量。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-gen3r">Gen3R</a></td>
+<td>VGGT教师几何latent与Wan RGB联合扩散</td>
+<td>1view完整CD1.1047优于VGGT2.3561；accuracy .8284反而差于.3291。</td>
+<td>补全覆盖提升与表面准确下降可以同时发生；点云不等完整可编辑mesh。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-extend3d">Extend3D</a></td>
+<td>扩展latent窗口＋重叠耦合＋每输入SDEdit/Adam优化</td>
+<td>SLAT优化PSNR13.8→20.4，F1 .708→.694。</td>
+<td>training-free仅不训练权重；优化成本和透视尺度错配仍在。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-wonderzoom">WonderZoom</a></td>
+<td>追加多尺度Gaussian surfel，旧状态固定，优化新层opacity等</td>
+<td>97.2 FPS是渲染；场景62.1秒慢于WonderWorld9.3秒。</td>
+<td>4层缩放不代表无限尺度；opacity分区权重不自动保证像素恒等。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-pixarmesh">PixARMesh</a></td>
+<td>pixel/partial-PC/scene context → pose+mesh AR</td>
+<td>sceneF1 33.55优DepR25.00，object82.27却弱于89.66。</td>
+<td>GTseg可将sceneF1升46.15；上游缺实例是瓶颈，只生成前景。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-actionmesh">ActionMesh</a></td>
+<td>时序VecSet diffusion＋参考mesh变形decoder</td>
+<td>CD4D .081、CDM .148，约2min/H100。</td>
+<td>固定拓扑无法表达连接变化；文本/图像链包含外部视频/3D生成。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-geometric-stylization">Image-Guided Geometric Stylization</a></td>
+<td>图像风格LoRA＋Jacobian/Poisson＋部件cage</td>
+<td>32人8样本，形状风格/审美较好，内容保持可能不如baseline。</td>
+<td>局部Jacobian梯度经全局Poisson解不保证外部顶点不动；不新增任意拓扑。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-timi">TIMI</a></td>
+<td>mask-attention早期引导＋稳定梯度更新</td>
+<td>30例SSR .809；500例 .705 vs .695，区间重叠。</td>
+<td>SSR仅实例数min/max，不验证形状/对应；training-free仍有mask和梯度耗时。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-hive3d">HIVE-3D</a></td>
+<td>整体<a href="awesome.html#p-trellis">TRELLIS</a>场景→递归体素SR/配准</td>
+<td>F-score81.29→84.34，但IoU .8603→.7449、6.3→36.5s。</td>
+<td>细节增加不等体积占用准确；粗场景错误、递归成本与分割失败会传播。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-m3dlayout">M3DLayout</a></td>
+<td>多源结构化文本→OBB集合→资产检索</td>
+<td>正式版21367布局；Inf3DLayout更强，3DFRONT FID却较差。</td>
+<td>数据密度和检索器改变图像统计；layout生成不等新物体geometry或无碰撞。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-sphericaldreamer">SphericalDreamer</a></td>
+<td>层深度全景→开口连接/调和深度→pointcloud</td>
+<td>N3组合轨迹Coverage .999，A100完整约40min。</td>
+<td>非黑像素覆盖可很高，仍有球面/背景深度失真，非真实可行走空间验证。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-wayfarer">Wayfarer</a></td>
+<td>累积3DGS条件＋局部修复＋历史自由空间剪枝</td>
+<td>长路线far IQA .452优HY .342；start PSNR低于HY。</td>
+<td>长路线按各方法路径匹配距离，不是同路径；检查依赖VLM，光照仍有不一致。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-textmesh4d">TextMesh4D</a></td>
+<td>逐面Jacobian＋视频score→Poisson mesh动态</td>
+<td>RTXA5000约1.5h，CLIP32.32；保持固定面连接。</td>
+<td>零样本不等一次前向；不能表达真实拓扑变化，render指标不是物理运动评价。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-scenesmith">SceneSmith</a></td>
+<td>层级布局→家具→支撑面物件＋回滚</td>
+<td>71.1物体、COL1.2%/STB95.6%；房屋STB79.8%。</td>
+<td>含投影碰撞修正和重力settling；关节物检索，不能称关节直接生成。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-sage">SAGE</a></td>
+<td>MCP工具＋视觉/Isaac critic＋数据扩增</td>
+<td>30scene主表Coll1.9%/Stab99.9%，120步阈值.2m/8°。</td>
+<td>模拟静态稳定不等策略成功；mobile rollout46%、privileged52.8%。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-zonegraph">ZoneMaestro</a></td>
+<td>区域inventory/graph/topology→边界＋Z-GRPO</td>
+<td>SCALE824上23.35物体、OOB/Col .09/.04。</td>
+<td>NAV .97/ACC .43非最优；生成成功98.7%不是所有约束通过率。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-hoglayout">HOG-Layout</a></td>
+<td>支撑层级＋分轴约束力＋死锁避让</td>
+<td>objectCOL5.28%而sceneCOL16%，70.44s。</td>
+<td>力平衡不保证每项约束满足，Z缩放可改变资产尺寸；OOB弱于Holodeck。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-pano3dcomposer">Pano3DComposer</a></td>
+<td>全景分对象→生成→跨坐标VGGT对齐</td>
+<td>20s/scene；C2F24s，CD-S .0787→.0784。</td>
+<td>单object对齐.36秒、生成约4秒；离线伪几何oracle与实际推断分开。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-freescale">FreeScale</a></td>
+<td>certainty/WIoU view graph→虚拟相机＋修图</td>
+<td>LVSM大motion18.75→21.45dB；训练增加生成数据。</td>
+<td>相机帧距不是物理位移，启发式certainty非校准不确定性；修图仍可能幻觉。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-mansion">MANSION</a></td>
+<td>垂直核心＋拓扑受限生长＋可达性剪枝</td>
+<td>floor-object可达100%；四层任务所有agent0/10。</td>
+<td>可达是保留对象上的指标；楼层API卸载/载入scene，不是实测连续上下楼。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-vrsketch">VRSketch2Shape</a></td>
+<td>顺序编码VR笔画 + SDFusion；真实测试草图吸附GT表面。</td>
+<td>四类F69.8/CD4.8对48.8/13.0；4090全链6.61秒。</td>
+<td>GT bbox配准与吸附降低观测误差；20例自由手绘人评不等真实GT量化。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-cupid">CUPID</a></td>
+<td>占据与相机联合flow→像素对齐SLAT；先估计形状再估计pose。</td>
+<td>GSO输入PSNR28.68对25.79；可见CD1.823，但MoGe1.743更低。</td>
+<td>隐藏面只报4个新视图CLIP，不能当全形状GT；GT相机/粗形状34.86与采样30.05分列。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-affostruction">Affostruction</a></td>
+<td>RGBD稀疏token生成补全与affordance，并以40候选视角主动观测。</td>
+<td>aIoU9.26对4.74；GT形状下aIoU19.1较高，AUC72却低于79。</td>
+<td>初始视角由GT最差可见性选；8视图13.3与随机13.2已接近，无真实机器人成功率。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-nestwork">Nestwork</a></td>
+<td>给定房间/家具节点拓扑，联合层级布局，再检索资产。</td>
+<td>单次FID7.26对41.9；可走性88.69对86.26，但碰撞10.91高于9.84。</td>
+<td>节点数/拓扑已给；门边后处理仅定性，资产检索非原生mesh生成，仓库仅预处理。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-scenemaker">SceneMaker</a></td>
+<td>图像对象去遮挡补全→既有3D生成器→rotation/local与translation-size/global flow。</td>
+<td>MIDI CD .051对 .080；混合开放域.0285优于.1538，室内.0470却差于.0381。</td>
+<td>2–5对象训练，更多对象仅定性；pose消融含GT mesh，不合并成端到端无碰撞保证。</td>
+</tr>
+<tr>
+<td>Yo'City</td>
+<td>Wikipedia RAG与GPT图像编辑规划tile，再Hunyuan3D与BFS扩展。</td>
+<td>100提示，人评总体偏好88%；5城4步VQA变动3.34。</td>
+<td>8步演示不证明任意长程一致；几何是渲染判断非GT，未验证城市规章/通行安全。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-pritti">PrITTI</a></td>
+<td>KITTI360语义栅格+3D primitive，联合VAE/DiT生成城市结构。</td>
+<td>DiT-B FID73.952、0.58秒；存储2.52MB；voxel mIoU70.27低于XCube79.47。</td>
+<td>低维结构不是精细资产/无碰撞街景；类别均衡训练与无条件基线条件分别交代。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-tehor">TeHOR</a></td>
+<td>人体/对象初始化、SDS与局部接触/碰撞，再mesh顶点接触修正。</td>
+<td>ObjCD16.701对19.363，接触.412对.348；碰撞.047差于PHOSA .044。</td>
+<td>10cm之外无接触吸引，5cm后处理计入主结果；GS中心和SMPL-X接触阈值不可混用。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-dreamcubed">Dream-Cubed</a></td>
+<td>原生离散block上MD4保留未掩码硬约束，重叠滑窗扩展。</td>
+<td>FID59.26对DDPM59.29近持平；人评MD4对DDPM49.4%，对真实67.1%。</td>
+<td>偏好biome原型不等整体更真；renderFID不测地下/空心/可达，5×5/H100超过1小时。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-none-all">NAS3R</a></td>
+<td>预测内外参与GS的联合NVS，从随机3D初始化或预训练权重两条路线训练。</td>
+<td>随机2图23.130dB；加VGGT权重25.888，条件更强；ScanNet加数据pose19.2→19.1微退。</td>
+<td>context mask与targetpose信息流分开；LPIPS仍有2D先验，GT内参与未知内参不能混用。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-elite">ELITE</a></td>
+<td>FLAME UV→Gaussian先验，再真实3帧/生成增强图两轮测试适配。</td>
+<td>25.220dB/.0732LPIPS，但SSIM .8771低于SplatAvatar .8831。</td>
+<td>真实观测3帧与增强监督图分开；需要离线追踪和约20分钟适配，非直接前馈完成。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-sightcad">SightCAD</a></td>
+<td>先编码36张校准候选图，再选择K张交给CAD生成器。</td>
+<td>K4固定generator learned47.81对SA46.30；coadapted60.52对55.16。</td>
+<td>K是decoder输入预算，非真实相机采集预算；GT可行性/anchor及不同单位归一口径另列。</td>
+</tr>
+</tbody>
+</table></main></body></html>

@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>textures</title><link rel="stylesheet" href="style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main id="top"><nav><a href="awesome.html">论文目录</a><a href="research-map.html">研究地图</a><a href="benchmarks.html">数据与指标</a><a href="README.html">GitHub README</a></nav><p><a href="awesome.html">返回论文目录</a></p>
+<span id="纹理属性场与可重光照材质"></span><h1>纹理、属性场与可重光照材质</h1>
+<p>先区分颜色与物理材质，再比较表达空间与多视角监督。近表面原生3D属性也可能需要前置2D生成。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>输出/条件</th>
+<th>正文证据</th>
+<th>复现与评价边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="awesome.html#p-unitex">UniTEX</a></td>
+<td>多视FLUX/去光照→3D连续texture field→blend</td>
+<td>隐藏UV PSNR19.89；drop50%token时A800训练显存69.2→53.6GB、LPIPS略退化。</td>
+<td>重点RGB/反照率，不是完整PBR；公开源码尚无完整LTM。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-matlat">MatLat</a></td>
+<td>残差材质VAE＋几何correspondence attention；5通道PBR</td>
+<td>shaded FID3.083对6.309；粗糙度.158差于MeshGen.143。</td>
+<td>同一HDR下指标不能替代未知光照泛化；不同feature的FID/KID不可直接混排。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-natex">NaTex</a></td>
+<td>连续近表面颜色场与形状latent联合条件</td>
+<td>cFID21.96对24.78，CLIP-I .908却低于.921。</td>
+<td>一步结果仅定性；PBR是另外训练的生成器，非单一权重全任务。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-textrix">TEXTRIX</a></td>
+<td>稀疏属性grid＋canonical front条件</td>
+<td>正面PSNR30.0985；复杂分割mIoU60.82，随机集72.26弱于PartField74.63。</td>
+<td>前置2D canonicalization和分割mask仍必要；正文结果按已报告的RGB/PBR条件解释。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-native-compact">O-Voxel</a></td>
+<td>native几何与PBR属性稀疏编码</td>
+<td>同时编码RGB、metallic、roughness、alpha。</td>
+<td>材质重建缺匹配外部baseline；联合表示不意味着几何和材质已可独立控制。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-mv2uv">MV2UV</a></td>
+<td>前置六视图作语义参考，在UV空间补遮挡</td>
+<td>GSO FID24.4对MVAdapter24.7；遮挡10例FID67.5对123.6。</td>
+<td>GT六视图重建消融与生成条件端到端任务分开；小样本FID不稳定。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-calitex">CaliTex</a></td>
+<td>部件分组跨视attention＋几何条件路由</td>
+<td>MV-MSE .0384；去PAA .0415、去CRA .0403。</td>
+<td>视内仍全attention，非全模型隔绝reference→noise；albedo评价不验证全PBR。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-matspray">MatSpray</a></td>
+<td>多视材质先验提升到Gaussian，softmax merger与光照联合优化</td>
+<td>重光照27.282PSNR；roughness15.331弱于IRGS16.182。</td>
+<td>30K几何＋10K材质逐物体优化；metallic∞对象从有限平均中排除。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-photo3d">Photo3D</a></td>
+<td>四视图GPT图像增强＋CLIP crop/DINO匹配微调多种范式</td>
+<td><a href="awesome.html#p-trellis">TRELLIS</a> ImageNet MUSIQ69.108→72.385，real KID仍.002。</td>
+<td>合成增强图不是真实几何GT；patch匹配非一一对应或严格空间保持。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-contistyle3d">ContiStyle3D</a></td>
+<td>四独立拟合端点＋alpha*beta交互项</td>
+<td>颜色MS-SWD17.50；纹理SSIM .08184低于DiDE .12519。</td>
+<td>同support不固定mesh；单例连续网格、端点零误差属构造，不证明语义独立。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-blip3d">BLIP-3D</a></td>
+<td>PBR三流与render/material一致性数据审查</td>
+<td>固定reference geometry上LPIPS .165优<a href="awesome.html#p-trellis">TRELLIS</a>2 .191。</td>
+<td>材质误差被隔离后，不能按同一数字证明整个生成mesh正确。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-samt">SAMT</a></td>
+<td>脸域geometry＋六视脸先验/对齐/UV烘焙</td>
+<td>固定无纹理mesh上ArcFace .316、CLIP .839。</td>
+<td>几何CD与纹理指标分开；LoRA和主干联合更新，不等低成本冻结微调。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-majutsucity">MajutsuCity</a></td>
+<td>城市建筑资产＋可平铺材质/skybox</td>
+<td>PBR素材库2300、HDR1000；场景主要人类/VLM视觉评价。</td>
+<td>素材库属性不等生成模型恢复真实BRDF；多生成器/重试/许可范围须逐层说明。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-customtex">CustomTex</a></td>
+<td>已有mesh/UV/实例+多参考；LoRA/VSD交替与SR梯度，4K RGB纹理。</td>
+<td>10个3D-FRONT场景，30K步约48小时/A800；CLIP-I .797对 .741。</td>
+<td>输出diffuse RGB/反照率而非完整PBR；GPT生成参考及拼图基线的条件优势单列。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-nitex">NI-Tex</a></td>
+<td>双分支生成纹理/PBR，MCAA跨分支与预测可靠度迭代烘焙。</td>
+<td>10物体×10prompt×42seed；KID .0364对Meshy6 .0383。</td>
+<td>BEDLAM缺失metallic置0、roughness均匀抽样，非真实材质逆推；UQ是SSIM代理而非校准概率。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-fishuman">FISHuman</a> /<a href="awesome.html#p-handdreamer">HandDreamer</a></td>
+<td>前者共享UV及视角变形，后者MANO骨架约束SDS。</td>
+<td>几何扫描CD与扩散生成参考FID分别可核；都需外部rig步骤。</td>
+<td>纹理一致性、人手拓扑和真实表面准确分开；生成参考FID不充当真实几何真值。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-directuv">DirectUV</a></td>
+<td>CCM的3D坐标进入UV DiT多层RoPE，粗UV仍由多视图生成/投影。</td>
+<td>GSO200 PSNR25.13对24.74，FID39.17对39.872；多层优于单层24.36。</td>
+<td>欧氏偏移不是表面测地；直接UV目标不等无投影全链，RGB不等完整PBR。</td>
+</tr>
+<tr>
+<td><a href="awesome.html#p-omgtex">OMGTex</a></td>
+<td>单脸条件LoRA、规范UV landmark梯度与编辑分层监督。</td>
+<td>CANVAS27.22dB优FreeUV24.46，但FFHQ29.75低于优化AvatarTex30.03。</td>
+<td>测试免输入geometry不等训练数据无几何/检测器；频谱动机不充当控制效果定理，one-stage不等1NFE。</td>
+</tr>
+</tbody>
+</table></main></body></html>
