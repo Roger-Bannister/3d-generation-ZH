@@ -1,0 +1,31 @@
+[返回论文目录](../README.md)
+
+# 原生三维表示与压缩
+
+表示的紧凑程度、解码方式与生成器预算共同决定结果。压缩比和单次解码速度不能替代完整生成成本。
+
+| 方法 | 表示与解码 | 证据 | 边界 |
+| --- | --- | --- | --- |
+| [DiffusionGS](https://openaccess.thecvf.com/content/ICCV2025/html/Cai_Baking_Gaussian_Splatting_into_Diffusion_Denoiser_for_Fast_and_Scalable_ICCV_2025_paper.html) | 像素对齐Gaussian；在RGB扩散每步渲染clean视图 | ICCV2025：对象256²/A100约5.8秒；ABO PSNR25.89。 | 噪声状态仍是图像；前置文本到图像耗时另计。 |
+| [O-Voxel](https://openaccess.thecvf.com/content/CVPR2026/html/Xiang_Native_and_Compact_Structured_Latents_for_3D_Generation_CVPR_2026_paper.html) / SC-VAE | Flexible Dual Grid＋体积PBR；结构→几何→材质flow | Toys4K1024重建F1 .971；decoder .301秒。 | 完整1024生成约20秒，不能将.301秒列作生成延迟；仍有三个生成阶段。 |
+| [LATTICE](https://openaccess.thecvf.com/content/CVPR2026/html/Lai_LATTICE_Democratize_High-Fidelity_3D_Generation_at_Scale_CVPR_2026_paper.html) | VoxSet粗体素中心query＋连续SDF/Marching Cubes | CD8192 2.909、F1 98.53；1024→6144token。 | 先获得粗三维模型；&lt;24h是特定主干训练配置，非全部端到端成本。 |
+| [TopoMesh](https://openaccess.thecvf.com/content/CVPR2026/html/Luo_TopoMesh_High-Fidelity_Mesh_Autoencoding_via_Topological_Unification_CVPR_2026_paper.html) | 点-体素局部attention＋DMC统一与TopoRemesh | Sharp F1 .932；CD1.882仍差于SparseFlex1.840。 | GT拓扑/pruning用于训练；大幅loss下降消融是单形状过拟合。 |
+| 速度口径 | decoder、采样、优化、mesh处理、前置2D分别记 | [LATTICE](https://openaccess.thecvf.com/content/CVPR2026/html/Lai_LATTICE_Democratize_High-Fidelity_3D_Generation_at_Scale_CVPR_2026_paper.html)需粗模型；TopoRemesh平均18.5秒。 | 分辨率、GPU、batch平均与单例延迟必须匹配。 |
+| [TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html) / SLAT | 稀疏DINO局部latent；结构与内容两flow；多decoder | 64³8channel重建PSNR32.74；32³64channel31.85。 | 统一latent不代表单阶段或所有输出都用同一监督；多decoder应分别验收。 |
+| [LoG3D](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_LoG3D_Ultra-High-Resolution_3D_Shape_Modeling_via_Local-to-Global_Partitioning_CVPR_2026_paper.html) | 重叠UDF UBlocks＋localConv/global sparse transformer | Toys1024 NMSE .34、2048 .29；同CD .06。 | 高分辨MC仍昂贵，正UDF等值面会偏移/加厚；量化主证据为VAE而非生成FID。 |
+| [RnG](https://openaccess.thecvf.com/content/CVPR2026/html/Xiang_RnG_A_Unified_Transformer_for_Complete_3D_Modeling_from_Partial_CVPR_2026_paper.html) | 源视图KV状态，目标ray query预测RGBD | 213→85ms为单目标视图，full-attention PSNR微高。 | 源码bool mask使源状态可缓存；1029目标token硬编码，完整mesh还需多视融合。 |
+| [UniLat3D](https://openaccess.thecvf.com/content/CVPR2026F/html/Wu_UniLat3D_Geometry-Appearance_Unified_Latents_for_Single-Stage_3D_Generation_CVPRF_2026_paper.html) | 稀疏特征densify→低分辨dense UniLat→单flow | 正式版GS FD47.68优52.54；mesh32s慢于[TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html)21s。 | 单latent/单flow不等总链更快；启用FA3两种GS均3s。 |
+| [BLIP-3D](https://arxiv.org/abs/2612.04855v1) | 结构/几何/材质cascade＋Qwen3VL/DINOv3双条件 | joint F .663稍高但材质LPIPS .170差cascade .165，最终保留cascade。 | 统一接口不要求所有阶段融合；材质在reference geometry上评。 |
+| [DoSs](https://proceedings.mlr.press/v306/liu26eo.html) | 128×15超二次基元，按体积规范化顺序 | 约7KB去噪空间，单例去噪.6s；Chair1-NNA53.80。 | 点数自由不等几何复杂度无限；基元预拟合、FPS与硬件不同分开计。 |
+| [MS3D](https://openaccess.thecvf.com/content/ICCV2025/html/Luo_MS3D_High-Quality_3D_Generation_via_Multi-Scale_Representation_Modeling_ICCV_2025_paper.html) | hierarchical structured latent＋SAMv2多尺度注入 | GSO F .979/CD .026，多视GT消融PSNR34.08非单图主评20.54。 | 重建器&lt;5s不包含Zero123++或文本多视图前置。 |
+| [CG-MLLM](https://proceedings.mlr.press/v306/huang26be.html) | TokenAR/BlockAR＋冻结SpatialVAE | MLLM组p-FID12.55，但弱于[TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html)7.36。 | 几何后还有独立材质生成器；3D latent和图像caption输入不可混排。 |
+| [3D MeanFlow](https://proceedings.mlr.press/v306/zhong26b.html) | 点集平均速度＋形状正则，一步或少步 | Car一步CD1.224，Airplane一步.639较PointFlow.403差。 | 点集质量与mesh拓扑/材质无直接等价；5毫秒前向非全链。 |
+| [LaviGen](https://openaccess.thecvf.com/content/CVPR2026/html/Feng_Repurposing_3D_Generative_Model_for_Autoregressive_Layout_Generation_CVPR_2026_paper.html) | 累积voxel场景状态＋目标物identity flag | 双教师自rollout后CF97.3/IB98.6，给定mesh再ICP拟合。 | [TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html) VAE复用、3B主干从头训练；不是直接复用预训练整网或纹理mesh生成。 |
+| [ShapeR](https://openaccess.thecvf.com/content/CVPR2026/html/Siddiqui_ShapeR_Robust_Conditional_3D_Shape_Generation_from_Casual_Captures_CVPR_2026_paper.html) | SLAM点/相机/投影mask→VecSet→SDF mesh | CD2.375/F1.722；无点条件4.514/.486。 | 评价在归一化空间，度量尺度来自上游SLAM；完整自动流水仍使用SAM2清点。 |
+| [C3G](https://openaccess.thecvf.com/content/CVPR2026/html/An_Learning_Compact_3D_Representations_from_Feed-Forward_Novel_View_Synthesis_CVPR_2026_paper.html) | 固定2048查询编码多视图Gaussian，复用几何attention抬升语义；TTO允许densify。 | 36视图前馈23.812dB/2K；优化30.250dB/26K。ScanNet mIoU .513对 .503。 | 785.35是渲染FPS；语义提升并伴LPIPS .285差于 .250，不是全指标提高。 |
+| [Nexus](https://doi.org/10.1145/3811344) | 八叉树顶点flow + vertex/edge/face多空间latent；边先行、闭三环筛面。 | Toys CD .027 / HD .071；AE面F1 .99994；≤20K面约60秒。 | AE重建与生成结构质量分开；非流形/法线仍需处理，不用定义口径不明的NC辅助值排名。 |
+| [Meshy T2](https://arxiv.org/abs/2607.28675) | 连续顶点VAE、半边后继与NULL开边、体素scaffold及图像条件flow。 | 115图像样本生成成功100%、约6秒；retopo给定GT mesh约3秒。 | F=2V−4只适用于闭连通genus0；非流形训练输入先修复，near-lossless AE不是生成保证。 |
+| [Mesh BDF](https://neurips.cc/virtual/2026/poster/154136) | 冻结[TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html).2形状/材质，单独生成重心最大权重BDF，再NMS/flood-fill恢复顶点/面。 | 主几何评价对生成稠密mesh；512→1024级CD .082→.075，同面数Open3D .112。 | 不是以真实输入形状作全部主GT；小面丢交点、自交传播错误，多个独立flow非一次全输出。 |
+| [SILSA](https://neurips.cc/virtual/2026/poster/149726) | 384个轴切片latent→16³/256³体网格→DualMC；VAL在一次velocity内跨block共享状态。 | VAE Betti1.582对SparseFlex1.743；384token、主表.34秒。 | 固定token仍需体网格decoder；PH单向匹配与STE不提供完整3D拓扑保证。 |
+| [Split-and-scale](https://neurips.cc/virtual/2026/poster/153852) | 子区域归一化复用LiTo tokenizer，独立解码/全场损失；生成另以4³占据+分块AR flow。 | 32K推理LPIPS .091对简单扩容 .106；训练73.51GB，对大LiTo145.58GB。 | 表示扩容与生成预算分开；Gaussian数增加、边界高光接缝和AR不对称仍存在。 |
+| [HilbertGen-3D](https://neurips.cc/virtual/2026/poster/152101) | 多尺度体素质量经Hilbert序列与广义维数，条件bank/VAE供给点云DiT。 | Chair VAE 1-NNA50.25/48.42近50，但COV54.32/54.83低于TopoDiT56.67/57.12。 | 广义维数是密度尺度统计，非Betti；Hilbert重排不新增体素信息，指标不是越低越好。 |

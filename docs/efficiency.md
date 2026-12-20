@@ -1,0 +1,29 @@
+[返回论文目录](../README.md)
+
+# 效率与成本：从模型步骤到可用资产
+
+比较加速前先确认输出表示、精度和全部阶段。压缩token、训练收敛、减少采样调用、加速decoder和简化mesh改变的是不同成本；下表保留条件与负向结果。
+
+| 路线 | 实际加速对象 | 实验与证据 | 比较边界 |
+| --- | --- | --- | --- |
+| [XSpecMesh](https://proceedings.mlr.press/v306/chen26dn.html) | BPT串行mesh解码：multi-head＋阈值验证 | RTX3090完整序列257.6→151.4s；SCR2.021，单步47.83ms较原40.51更慢。 | 约1.71倍由少步数抵消单步开销；阈值验证非采样分布无损证明。 |
+| [Spe3DUp](https://arxiv.org/abs/2611.34141v1) | 粗/细DiT、field decoding与mesh简化 | DiT10.0/19.9倍，单靠蒸馏全链2.7倍；加恢复/简化7.7倍。 | 双方都使用优化decoder时为5.9倍；不能把最大阶段数当总速比。 |
+| [UniLat3D](https://openaccess.thecvf.com/content/CVPR2026F/html/Wu_UniLat3D_Geometry-Appearance_Unified_Latents_for_Single-Stage_3D_Generation_CVPRF_2026_paper.html) | 统一dense latent与单flow，GS/mesh解码另计 | 正式版GS8s对[TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html)5s，FA3两者3s；mesh32对21s。 | 稀疏/稠密、分辨率与后处理差异影响总量，质量收益非免费。 |
+| [MS3D](https://openaccess.thecvf.com/content/ICCV2025/html/Luo_MS3D_High-Quality_3D_Generation_via_Multi-Scale_Representation_Modeling_ICCV_2025_paper.html) | 多尺度feed-forward mesh重建 | 重建器&lt;5s；纹理网络约1s。 | Zero123++多视RGB/normal与文本多视生成不包含在该数字中。 |
+| [ViLearn](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_ViLearn_Accelerating_Training_Convergence_of_Image-to-3D_Generation_via_Visibility_Learning_CVPR_2026_paper.html) | 达到同指标的训练迭代数 | 某指标约4.4倍收敛加速，另指标约2.4倍。 | 不等训练GPU小时按同倍数减少，更不等推理加速。 |
+| [FACE](https://openaccess.thecvf.com/content/CVPR2026/html/Wang_FACE_A_Face-based_Autoregressive_Representation_for_High-Fidelity_and_Efficient_Mesh_CVPR_2026_paper.html) | 主Transformer序列长度/理论attention | face token代替9坐标token，attention复杂度81倍量级减少。 | 轻量坐标decoder仍串行；不能当81倍实测wall-clock。 |
+| [CADFit](https://proceedings.mlr.press/v306/nehme26a.html) | 学习先验减少CAD候选内核搜索 | ABC Hard903.7→311.8s、IoU+.2285；Easy IoU-.0033。 | 有限候选预算下的几何恢复，不是整个图像生成链加速。 |
+| [TIMI](https://proceedings.mlr.press/v306/cai26n.html) /[HIVE-3D](https://proceedings.mlr.press/v306/zang26c.html) | 推理引导/递归细化增加计算 | [TIMI](https://proceedings.mlr.press/v306/cai26n.html)59.2s对54.2s；HIVE36.5s对[TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html)6.3s。 | training-free/局部细化均可能更慢，应同时报告得到什么和牺牲什么。 |
+| [SphericalDreamer](https://proceedings.mlr.press/v306/schnepf26a.html) /[DuetCrafter](https://arxiv.org/abs/2612.06105v1) | 全景融合或代理部件构造完整流程 | N3全景约40min；Duet4步为单part学生，装配是主要阶段成本。 | 图像API、候选重试、部件数量和工具调用要合计，渲染FPS另列。 |
+| [Fast3Dcache](https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Fast3Dcache_Training-free_3D_Geometry_Synthesis_Acceleration_CVPR_2026_paper.html) | [TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html)稀疏结构缓存 | τ5吞吐+25.5%但CD+.003/F-Score−1.32点；与TeaCache合用3.41倍。 | 仅结构阶段，非整个geometry/material解码链；不是精确无损。 |
+| [LaviGen](https://openaccess.thecvf.com/content/CVPR2026/html/Feng_Repurposing_3D_Generative_Model_for_Autoregressive_Layout_Generation_CVPR_2026_paper.html) | 累积布局自rollout蒸馏 | 144.1→24.3s，CF89.1→97.3。 | 需要额外教师和蒸馏训练；8–10对象、给定mesh与ICP条件需保留。 |
+| [GIFT](https://proceedings.mlr.press/v306/giannone26a.html) | 离线CAD多采样/验证转为SFT监督 | Table2单次IoU .698→.779、十次.807→.819。 | 部署采样减少不代表总训练便宜；IoU-best依赖GT的oracle选优不可部署照搬。 |
+| [Pano3DComposer](https://openaccess.thecvf.com/content/CVPR2026/html/Qiu_Pano3DComposer_Feed-Forward_Compositional_3D_Scene_Generation_from_Single_Panoramic_Image_CVPR_2026_paper.html) | 生成/对齐/背景分阶段 | 约4s生成/对象＋.36s对齐，C2F每步.18s。 | 20s随对象数变；若从文字开始，前置全景生成也要计入。 |
+| [SceneSmith](https://proceedings.mlr.press/v306/pfaff26a.html) | critic与密度的成本权衡 | NoCritic便宜70%、少24%对象，偏好差异未达显著。 | 增加模型角色不必然改善用户偏好；场景密度/物理/预算共同判断。 |
+| [ProCAD](https://proceedings.mlr.press/v306/yuan26p.html) /[HOG-Layout](https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_HOG-Layout_Hierarchical_3D_Scene_Generation_Optimization_and_Editing_via_Vision-Language_CVPR_2026_paper.html) | 澄清质量与布局wall-clock不同 | [ProCAD](https://proceedings.mlr.press/v306/yuan26p.html) Efficiency是问题质量；HOG70.44s是场景生成计时。 | 同名efficiency不能相互替代；问答匹配不等token节省或更低等待时长。 |
+| [C3G](https://openaccess.thecvf.com/content/CVPR2026/html/An_Learning_Compact_3D_Representations_from_Feed-Forward_Novel_View_Synthesis_CVPR_2026_paper.html) /[SwiftTailor](https://openaccess.thecvf.com/content/CVPR2026/html/Pham_SwiftTailor_Efficient_3D_Garment_Generation_with_Geometry_Image_Representation_CVPR_2026_paper.html) | 减少Gaussian表示与减少衣片几何网络推理。 | [C3G](https://openaccess.thecvf.com/content/CVPR2026/html/An_Learning_Compact_3D_Representations_from_Feed-Forward_Novel_View_Synthesis_CVPR_2026_paper.html) 2K查询前馈、TTO升26K；Swift DPT .02秒、全链14.78秒。 | 渲染FPS、几何子模块、完整生成延迟分开；后优化改变表示预算。 |
+| [Meshy T2](https://arxiv.org/abs/2607.28675) /[Nexus](https://doi.org/10.1145/3811344) /[FISHuman](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_FISHuman_Fine-grained_Single-image_3D_Human_Reconstruction_via_Multi-view_4D_Remeshing_CVPR_2026_paper.html) | 连续拓扑flow、octree多空间flow与视频先验优化。 | 约6秒/115图、≤20K面约60秒、视频+mesh约7分，分别保留原硬件/输出。 | 不跨输入/面数/显存直接称倍速；生成成功率有限样本不等全域保证。 |
+| CadMAGEDDON / WorkflowCAD | 几何工具压缩推理与工作流减少重复内核调用。 | 前者48GB能容纳模型但主实验4GPU/250K上下文；后者装配2691K对4373K tokens。 | 推理重试、上下文、反馈/回滚机会、原生CAD许可和失败预算均是成本。 |
+| [MoCA](https://neurips.cc/virtual/2026/poster/153055) | 减少组件全量交互，保留压缩远端信息。 | 32组件单forward1894ms对2018；4组件180ms比146更慢。 | 路由开销及25%比例影响实际收益，不以attention节省宣称所有规模更快。 |
+| [Rattan](https://arxiv.org/abs/2611.36991) /[TOPFlow](https://arxiv.org/abs/2611.37005) | 跨层增长或局部后验头改变顶点生成。 | [Rattan](https://arxiv.org/abs/2611.36991)跨层5.15秒/136.6NFE对breadth-first3.49/89.2，质量更好；达基线训练步数4.9–12倍。 | vertex-stage、训练更新数、整个mesh采样的不同分母分别保留。 |
+| [Split-and-scale](https://neurips.cc/virtual/2026/poster/153852) /[SILSA](https://neurips.cc/virtual/2026/poster/149726) | 局部可复用tokenizer与固定384切片两种压缩预算。 | 前者训练step1.32秒/73.51GB；后者表述整shape推理.34秒。 | 训练step与推理不能直接比较；前者Gaussian膨胀，后者体网格decoder不是免费。 |

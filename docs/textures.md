@@ -1,0 +1,26 @@
+[返回论文目录](../README.md)
+
+# 纹理、属性场与可重光照材质
+
+先区分颜色与物理材质，再比较表达空间与多视角监督。近表面原生3D属性也可能需要前置2D生成。
+
+| 方法 | 输出/条件 | 正文证据 | 复现与评价边界 |
+| --- | --- | --- | --- |
+| [UniTEX](https://openaccess.thecvf.com/content/CVPR2026/html/Liang_UniTEX_Universal_High_Fidelity_Generative_Texturing_for_3D_Shapes_CVPR_2026_paper.html) | 多视FLUX/去光照→3D连续texture field→blend | 隐藏UV PSNR19.89；drop50%token时A800训练显存69.2→53.6GB、LPIPS略退化。 | 重点RGB/反照率，不是完整PBR；公开源码尚无完整LTM。 |
+| [MatLat](https://openaccess.thecvf.com/content/CVPR2026/html/Yeo_MatLat_Material_Latent_Space_for_PBR_Texture_Generation_CVPR_2026_paper.html) | 残差材质VAE＋几何correspondence attention；5通道PBR | shaded FID3.083对6.309；粗糙度.158差于MeshGen.143。 | 同一HDR下指标不能替代未知光照泛化；不同feature的FID/KID不可直接混排。 |
+| [NaTex](https://openaccess.thecvf.com/content/CVPR2026/html/Lai_NaTex_Seamless_Texture_Generation_as_Latent_Color_Diffusion_CVPR_2026_paper.html) | 连续近表面颜色场与形状latent联合条件 | cFID21.96对24.78，CLIP-I .908却低于.921。 | 一步结果仅定性；PBR是另外训练的生成器，非单一权重全任务。 |
+| [TEXTRIX](https://openaccess.thecvf.com/content/CVPR2026/html/Zeng_TEXTRIX_Latent_Attribute_Grid_for_Native_Texture_Generation_and_Beyond_CVPR_2026_paper.html) | 稀疏属性grid＋canonical front条件 | 正面PSNR30.0985；复杂分割mIoU60.82，随机集72.26弱于PartField74.63。 | 前置2D canonicalization和分割mask仍必要；正文结果按已报告的RGB/PBR条件解释。 |
+| [O-Voxel](https://openaccess.thecvf.com/content/CVPR2026/html/Xiang_Native_and_Compact_Structured_Latents_for_3D_Generation_CVPR_2026_paper.html) | native几何与PBR属性稀疏编码 | 同时编码RGB、metallic、roughness、alpha。 | 材质重建缺匹配外部baseline；联合表示不意味着几何和材质已可独立控制。 |
+| [MV2UV](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_MV2UV_Generating_High-quality_UV_Texture_Maps_with_Multiview_Prompts_CVPR_2026_paper.html) | 前置六视图作语义参考，在UV空间补遮挡 | GSO FID24.4对MVAdapter24.7；遮挡10例FID67.5对123.6。 | GT六视图重建消融与生成条件端到端任务分开；小样本FID不稳定。 |
+| [CaliTex](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_CaliTex_Geometry-Calibrated_Attention_for_View-Coherent_3D_Texture_Generation_CVPR_2026_paper.html) | 部件分组跨视attention＋几何条件路由 | MV-MSE .0384；去PAA .0415、去CRA .0403。 | 视内仍全attention，非全模型隔绝reference→noise；albedo评价不验证全PBR。 |
+| [MatSpray](https://openaccess.thecvf.com/content/CVPR2026/html/Langsteiner_MatSpray_Fusing_2D_Material_World_Knowledge_on_3D_Geometry_CVPR_2026_paper.html) | 多视材质先验提升到Gaussian，softmax merger与光照联合优化 | 重光照27.282PSNR；roughness15.331弱于IRGS16.182。 | 30K几何＋10K材质逐物体优化；metallic∞对象从有限平均中排除。 |
+| [Photo3D](https://openaccess.thecvf.com/content/CVPR2026/html/Liang_Photo3D_Advancing_Photorealistic_3D_Generation_through_Structure-Aligned_Detail_Enhancement_CVPR_2026_paper.html) | 四视图GPT图像增强＋CLIP crop/DINO匹配微调多种范式 | [TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html) ImageNet MUSIQ69.108→72.385，real KID仍.002。 | 合成增强图不是真实几何GT；patch匹配非一一对应或严格空间保持。 |
+| [ContiStyle3D](https://arxiv.org/abs/2612.05511v1) | 四独立拟合端点＋alpha*beta交互项 | 颜色MS-SWD17.50；纹理SSIM .08184低于DiDE .12519。 | 同support不固定mesh；单例连续网格、端点零误差属构造，不证明语义独立。 |
+| [BLIP-3D](https://arxiv.org/abs/2612.04855v1) | PBR三流与render/material一致性数据审查 | 固定reference geometry上LPIPS .165优[TRELLIS](https://openaccess.thecvf.com/content/CVPR2025/html/Xiang_Structured_3D_Latents_for_Scalable_and_Versatile_3D_Generation_CVPR_2025_paper.html)2 .191。 | 材质误差被隔离后，不能按同一数字证明整个生成mesh正确。 |
+| [SAMT](https://proceedings.mlr.press/v306/wang26bf.html) | 脸域geometry＋六视脸先验/对齐/UV烘焙 | 固定无纹理mesh上ArcFace .316、CLIP .839。 | 几何CD与纹理指标分开；LoRA和主干联合更新，不等低成本冻结微调。 |
+| [MajutsuCity](https://openaccess.thecvf.com/content/CVPR2026/html/Huang_MajutsuCity_Language-driven_Aesthetic-adaptive_City_Generation_with_Controllable_3D_Assets_and_CVPR_2026_paper.html) | 城市建筑资产＋可平铺材质/skybox | PBR素材库2300、HDR1000；场景主要人类/VLM视觉评价。 | 素材库属性不等生成模型恢复真实BRDF；多生成器/重试/许可范围须逐层说明。 |
+| [CustomTex](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_CustomTex_High-fidelity_Indoor_Scene_Texturing_via_Multi-Reference_Customization_CVPR_2026_paper.html) | 已有mesh/UV/实例+多参考；LoRA/VSD交替与SR梯度，4K RGB纹理。 | 10个3D-FRONT场景，30K步约48小时/A800；CLIP-I .797对 .741。 | 输出diffuse RGB/反照率而非完整PBR；GPT生成参考及拼图基线的条件优势单列。 |
+| [NI-Tex](https://openaccess.thecvf.com/content/CVPR2026/html/Shan_NI-Tex_Non-isometric_Image-based_Garment_Texture_Generation_CVPR_2026_paper.html) | 双分支生成纹理/PBR，MCAA跨分支与预测可靠度迭代烘焙。 | 10物体×10prompt×42seed；KID .0364对Meshy6 .0383。 | BEDLAM缺失metallic置0、roughness均匀抽样，非真实材质逆推；UQ是SSIM代理而非校准概率。 |
+| [FISHuman](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_FISHuman_Fine-grained_Single-image_3D_Human_Reconstruction_via_Multi-view_4D_Remeshing_CVPR_2026_paper.html) /[HandDreamer](https://openaccess.thecvf.com/content/CVPR2026/html/Rosh_HandDreamer_Zero-Shot_Text_to_3D_Hand_Model_Generation_using_Corrective_CVPR_2026_paper.html) | 前者共享UV及视角变形，后者MANO骨架约束SDS。 | 几何扫描CD与扩散生成参考FID分别可核；都需外部rig步骤。 | 纹理一致性、人手拓扑和真实表面准确分开；生成参考FID不充当真实几何真值。 |
+| [DirectUV](https://neurips.cc/virtual/2026/poster/153147) | CCM的3D坐标进入UV DiT多层RoPE，粗UV仍由多视图生成/投影。 | GSO200 PSNR25.13对24.74，FID39.17对39.872；多层优于单层24.36。 | 欧氏偏移不是表面测地；直接UV目标不等无投影全链，RGB不等完整PBR。 |
+| [OMGTex](https://openaccess.thecvf.com/content/CVPR2026/html/Xiao_OMGTex_One-stage_Multi-style_Facial_Texture_Reconstruction_without_Geometry_Guidance_CVPR_2026_paper.html) | 单脸条件LoRA、规范UV landmark梯度与编辑分层监督。 | CANVAS27.22dB优FreeUV24.46，但FFHQ29.75低于优化AvatarTex30.03。 | 测试免输入geometry不等训练数据无几何/检测器；频谱动机不充当控制效果定理，one-stage不等1NFE。 |
